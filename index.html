@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FF4F8B" />
+  <title>Flashbloom • Photo Booth</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF4F8B'/%3E%3Crect x='11' y='21' width='42' height='29' rx='8' fill='%23FFF7F2'/%3E%3Cpath d='M22 21l3.5-6h13l3.5 6z' fill='%23FFF7F2'/%3E%3Ccircle cx='32' cy='35.5' r='9.5' fill='%237B5CFF'/%3E%3Ccircle cx='32' cy='35.5' r='5.5' fill='%2324123A' opacity='0.28'/%3E%3Ccircle cx='35.2' cy='32.2' r='2.3' fill='%23FFFFFF'/%3E%3Cpath d='M51 9l1.8 4.2L57 15l-4.2 1.8L51 21l-1.8-4.2L45 15l4.2-1.8z' fill='%23FFD23F'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Playfair+Display:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Floating Arcade Shapes -->
+  <div class="ambient-bg" aria-hidden="true">
+    <svg class="ambient-shape s1" width="76" height="76" viewBox="0 0 64 64"><path d="M32 6l7 17 19 7-19 7-7 17-7-17-19-7 19-7z" fill="currentColor"/></svg>
+    <svg class="ambient-shape s2" width="68" height="68" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="10"/></svg>
+    <svg class="ambient-shape s3" width="72" height="72" viewBox="0 0 64 64"><path d="M32 54S10 40 10 23a12 12 0 0 1 22-6.5A12 12 0 0 1 54 23c0 17-22 31-22 31z" fill="currentColor"/></svg>
+    <svg class="ambient-shape s4" width="62" height="62" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="12" fill="currentColor" transform="rotate(18 32 32)"/></svg>
+    <svg class="ambient-shape s5" width="54" height="54" viewBox="0 0 64 64"><polygon points="32,8 56,52 8,52" fill="currentColor"/></svg>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <button type="button" class="brand-link" id="brand-home-btn" aria-label="Flashbloom home">
+          <svg class="brand-logo-svg" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#FF4F8B" />
+            <rect x="11" y="21" width="42" height="29" rx="8" fill="#FFF7F2" />
+            <path d="M22 21l3.5-6h13l3.5 6z" fill="#FFF7F2" />
+            <g class="logo-lens-group">
+              <circle cx="32" cy="35.5" r="9.5" fill="#7B5CFF" />
+              <circle cx="32" cy="35.5" r="5.5" fill="#24123A" opacity="0.28" />
+              <circle cx="35.2" cy="32.2" r="2.3" fill="#FFFFFF" />
+            </g>
+            <path d="M51 9l1.8 4.2L57 15l-4.2 1.8L51 21l-1.8-4.2L45 15l4.2-1.8z" fill="#FFD23F" />
+          </svg>
+          <span class="brand-wordmark"><span class="brand-pop">Flash</span><span class="brand-strip">bloom</span></span>
+        </button>
+
+        <nav class="progress-nav" id="progress-nav" aria-label="Booth progress" hidden>
+          <div class="step-pill" data-step="setup"><span class="step-num">1</span><span class="step-label">Setup</span></div>
+          <div class="step-pill" data-step="camera"><span class="step-num">2</span><span class="step-label">Pose</span></div>
+          <div class="step-pill" data-step="studio"><span class="step-num">3</span><span class="step-label">Studio</span></div>
+          <div class="step-pill" data-step="final"><span class="step-num">4</span><span class="step-label">Print</span></div>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Switch to dark mode" title="Toggle dark mode">
+            <svg id="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- ==================== SCREEN 1: HOME ==================== -->
+      <section id="screen-home" class="screen active" aria-labelledby="home-heading">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="home-heading" class="hero-headline">
+              <span class="gradient-text">Strike a pose.</span><br />Keep the moment.
+            </h1>
+            <p class="hero-sub">
+              Snap crisp photo strips right in your browser, dress them up with 130 hand-crafted frames, filters, stickers and captions, and save a sharp print in seconds.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary btn-lg btn-pulse" id="start-booth-btn">
+                Start Booth
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+            <div class="privacy-pill">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--aqua)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span><strong>Private by design:</strong> No sign-up, no tracking, no uploads. Your photos stay right on your device unless you choose to share them.</span>
+            </div>
+          </div>
+
+          <div class="sample-stage" aria-label="Sample Flashbloom photo strips — click any sample to try its style">
+            <button type="button" class="sample-strip-card strip-left" id="sample-strip-btn-1" aria-label="Try Retro Sunset 3-photo strip">
+              <canvas id="sample-strip-1" aria-hidden="true"></canvas>
+            </button>
+            <button type="button" class="sample-strip-card strip-center" id="sample-strip-btn-2" aria-label="Try Neon Glow 4-photo strip">
+              <canvas id="sample-strip-2" aria-hidden="true"></canvas>
+            </button>
+            <button type="button" class="sample-strip-card strip-right" id="sample-strip-btn-3" aria-label="Try Floral Garden 2x2 grid">
+              <canvas id="sample-strip-3" aria-hidden="true"></canvas>
+            </button>
+          </div>
+        </div>
+
+        <div class="steps-grid" aria-label="How it works">
+          <article class="card feature-card">
+            <div class="feature-icon fi-pink" aria-hidden="true">🎞️</div>
+            <h3>1. Pick</h3>
+            <p>Choose from five iconic layouts, preview all 130 frames live, and set your 3s, 5s, or 10s countdown timer.</p>
+          </article>
+          <article class="card feature-card">
+            <div class="feature-icon fi-violet" aria-hidden="true">📸</div>
+            <h3>2. Pose</h3>
+            <p>Follow playful pose prompts with a crisp crop guide, bouncing countdown ring, and instant shot retakes.</p>
+          </article>
+          <article class="card feature-card">
+            <div class="feature-icon fi-aqua" aria-hidden="true">🎉</div>
+            <h3>3. Download</h3>
+            <p>Tune Safari-safe filters, drop stickers, add a custom caption, and print a sharp PNG ready to save or share.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: SETUP ==================== -->
+      <section id="screen-setup" class="screen" aria-labelledby="setup-heading">
+        <div class="screen-topbar">
+          <button type="button" class="btn btn-secondary btn-sm" id="setup-back-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back
+          </button>
+          <div class="screen-title-group">
+            <h2 id="setup-heading">Set Up Your Strip</h2>
+            <p>Pick your layout, starting frame, and countdown timer.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="setup-next-btn">
+            Open Camera
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="setup-grid">
+          <div class="card">
+            <div class="setup-section">
+              <div class="section-label">
+                <span>1. Choose Layout</span>
+                <span class="section-badge">5 Layouts</span>
+              </div>
+              <div class="layout-cards-grid" id="setup-layouts-grid" role="radiogroup" aria-label="Photo strip layout"></div>
+            </div>
+
+            <div class="setup-section">
+              <div class="section-label">
+                <span>2. Pick a Frame</span>
+                <span class="section-badge" id="setup-frame-count-badge">130 Styles</span>
+              </div>
+              <div class="frame-cats-bar" id="setup-frame-cats" aria-label="Filter frames by style"></div>
+              <div class="setup-frames-grid" id="setup-frames-grid" role="radiogroup" aria-label="Photo frame style"></div>
+            </div>
+
+            <div class="setup-section">
+              <div class="section-label"><span>3. Countdown Timer</span></div>
+              <div class="timer-row" id="setup-timer-row" role="radiogroup" aria-label="Countdown timer duration">
+                <button type="button" class="choice-card timer-card selected" data-timer="3" role="radio" aria-checked="true">
+                  <span class="card-title">3 sec</span>
+                  <span class="card-sub">Quick</span>
+                </button>
+                <button type="button" class="choice-card timer-card" data-timer="5" role="radio" aria-checked="false">
+                  <span class="card-title">5 sec</span>
+                  <span class="card-sub">Classic</span>
+                </button>
+                <button type="button" class="choice-card timer-card" data-timer="10" role="radio" aria-checked="false">
+                  <span class="card-title">10 sec</span>
+                  <span class="card-sub">Group</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card setup-preview-card" aria-label="Live strip preview">
+            <h3>Live Preview</h3>
+            <div class="setup-preview-wrap">
+              <canvas id="setup-preview-canvas"></canvas>
+            </div>
+            <p id="setup-summary-text" style="margin:0;color:var(--text-muted);font-size:0.9rem;"></p>
+            <button type="button" class="btn btn-primary btn-lg" id="setup-go-camera-btn" style="width:100%;">
+              Take Photos
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: CAMERA ==================== -->
+      <section id="screen-camera" class="screen" aria-labelledby="camera-heading">
+        <div class="screen-topbar">
+          <button type="button" class="btn btn-secondary btn-sm" id="camera-back-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back
+          </button>
+          <div class="screen-title-group">
+            <h2 id="camera-heading">Pose Time!</h2>
+            <p id="camera-sub-status">Line up inside the bright guide box and tap the shutter.</p>
+          </div>
+          <button type="button" class="btn btn-aqua" id="camera-done-btn" disabled>
+            Customize Strip
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="camera-layout">
+          <div class="card camera-stage-card">
+            <div class="camera-viewport" id="camera-viewport">
+              <video id="camera-video" autoplay playsinline muted class="mirrored"></video>
+
+              <div class="crop-guide-overlay" id="crop-guide-overlay" aria-hidden="true">
+                <div class="crop-guide-box" id="crop-guide-box">
+                  <span class="crop-corner tl"></span>
+                  <span class="crop-corner tr"></span>
+                  <span class="crop-corner bl"></span>
+                  <span class="crop-corner br"></span>
+                </div>
+              </div>
+
+              <div class="camera-hud-top">
+                <span class="hud-pill" id="shot-counter-pill">Shot 1 of 3</span>
+                <span class="hud-pill prompt-pill" id="pose-prompt-pill">Big smile!</span>
+              </div>
+
+              <div class="countdown-overlay" id="countdown-overlay" aria-hidden="true">
+                <div class="countdown-ring-wrap">
+                  <svg class="countdown-svg" viewBox="0 0 120 120">
+                    <circle class="countdown-track" cx="60" cy="60" r="52" />
+                    <circle class="countdown-arc" id="countdown-arc" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="0" />
+                  </svg>
+                  <span class="countdown-number" id="countdown-number">3</span>
+                </div>
+              </div>
+
+              <div class="flash-overlay" id="flash-overlay" aria-hidden="true"></div>
+
+              <div class="camera-state-overlay" id="camera-state-overlay" role="status">
+                <div style="font-size:2.6rem;" aria-hidden="true" id="cam-state-emoji">📷</div>
+                <h3 id="cam-state-title">Ready to start camera</h3>
+                <p id="cam-state-desc">Tap below to allow camera access. Video stays strictly on your device.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
+                  <button type="button" class="btn btn-primary" id="cam-state-action-btn">Allow Camera</button>
+                  <button type="button" class="btn btn-secondary" id="cam-state-cancel-btn" hidden>Cancel Sequence</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="camera-controls">
+              <div class="cam-ctrl-group">
+                <button type="button" class="icon-btn" id="cam-switch-btn" aria-label="Switch camera" title="Switch camera">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5l2-3h2l2 3h5a2 2 0 0 1 2 2v5"/>
+                    <path d="M17 22l-3-3 3-3"/><path d="M21 16l3 3-3 3"/><path d="M14 19h10"/>
+                  </svg>
+                </button>
+                <button type="button" class="icon-btn is-active" id="cam-mirror-btn" aria-label="Mirror camera preview" aria-pressed="true" title="Mirror preview">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v18"/><path d="M8 7l-5 5 5 5V7z"/><path d="M16 7l5 5-5 5V7z"/>
+                  </svg>
+                </button>
+                <button type="button" class="icon-btn" id="cam-mute-btn" aria-label="Mute sound effects" aria-pressed="false" title="Mute / Unmute sounds">
+                  <svg id="mute-icon-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                  </svg>
+                  <svg id="mute-icon-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="shutter-wrap">
+                <button type="button" class="btn btn-secondary btn-sm" id="cam-cancel-seq-btn" hidden>Cancel</button>
+                <button type="button" class="shutter-btn" id="shutter-btn" aria-label="Take photo">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div style="font-size:0.86rem;font-weight:700;color:var(--text-muted);" id="cam-timer-readout">
+                Timer: 3s
+              </div>
+            </div>
+          </div>
+
+          <aside class="card shots-sidebar">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3>Your Shots</h3>
+              <button type="button" class="btn btn-secondary btn-sm" id="cam-retake-all-btn" disabled>Retake All</button>
+            </div>
+            <div class="shots-grid" id="shots-grid"></div>
+            <p style="margin:0;font-size:0.84rem;color:var(--text-muted);">
+              Tap the retake arrow on any photo to re-shoot just that pose.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 4: STUDIO ==================== -->
+      <section id="screen-studio" class="screen" aria-labelledby="studio-heading">
+        <div class="screen-topbar">
+          <button type="button" class="btn btn-secondary btn-sm" id="studio-back-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Retake
+          </button>
+          <div class="screen-title-group">
+            <h2 id="studio-heading">Customize Your Strip</h2>
+            <p>Pick a frame, tune filters, drop stickers and sign your print.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="studio-finish-btn">
+            Print Strip
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="studio-workspace">
+          <div class="card studio-stage-card">
+            <div class="studio-toolbar">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button type="button" class="btn btn-secondary btn-sm" id="studio-undo-btn" aria-label="Undo edit" disabled>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+                  Undo
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="studio-redo-btn" aria-label="Redo edit" disabled>
+                  Redo
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+                </button>
+              </div>
+              <span class="studio-res-pill" id="studio-res-pill">1200×2940 PNG</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="studio-reset-btn">Reset Edits</button>
+            </div>
+
+            <div class="studio-canvas-wrap">
+              <canvas id="studio-canvas" tabindex="0" aria-label="Interactive photo strip canvas. Click a sticker to move, resize, rotate or delete with arrow keys and Delete."></canvas>
+            </div>
+
+            <p class="studio-hint">
+              Drag any sticker to move • Drag the corner handle to resize &amp; rotate • Arrow keys nudge selected sticker
+            </p>
+          </div>
+
+          <aside class="card studio-panel" aria-label="Studio editing tools">
+            <div class="tabs-bar" role="tablist" aria-label="Editing categories">
+              <button type="button" class="tab-btn" role="tab" id="tab-frames" aria-controls="panel-frames" aria-selected="true">Frames</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-filters" aria-controls="panel-filters" aria-selected="false">Filters</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-stickers" aria-controls="panel-stickers" aria-selected="false">Stickers</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false">Text</button>
+            </div>
+
+            <!-- Frames Tab -->
+            <div class="tab-panel active" id="panel-frames" role="tabpanel" aria-labelledby="tab-frames">
+              <div class="frame-cats-bar" id="studio-frame-cats" aria-label="Filter frames by style"></div>
+              <div class="studio-frames-grid" id="studio-frames-grid"></div>
+            </div>
+
+            <!-- Filters Tab -->
+            <div class="tab-panel" id="panel-filters" role="tabpanel" aria-labelledby="tab-filters">
+              <div class="filters-grid" id="filters-grid"></div>
+              <div class="slider-row">
+                <div class="slider-row-head">
+                  <label for="filter-intensity">Filter Intensity</label>
+                  <span id="filter-intensity-val">100%</span>
+                </div>
+                <input type="range" id="filter-intensity" min="0" max="100" value="100" />
+              </div>
+            </div>
+
+            <!-- Stickers Tab -->
+            <div class="tab-panel" id="panel-stickers" role="tabpanel" aria-labelledby="tab-stickers">
+              <div class="stickers-grid" id="stickers-grid"></div>
+              <div class="sticker-inspector" id="sticker-inspector">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:0.9rem;">Selected Sticker</strong>
+                  <button type="button" class="btn btn-danger btn-sm" id="sticker-delete-btn" aria-label="Delete selected sticker">Delete</button>
+                </div>
+                <div class="inspector-actions">
+                  <button type="button" class="chip-btn" id="sticker-smaller-btn" aria-label="Make sticker smaller">Size -</button>
+                  <button type="button" class="chip-btn" id="sticker-bigger-btn" aria-label="Make sticker larger">Size +</button>
+                  <button type="button" class="chip-btn" id="sticker-rot-left-btn" aria-label="Rotate sticker left">↺ 15°</button>
+                  <button type="button" class="chip-btn" id="sticker-rot-right-btn" aria-label="Rotate sticker right">↻ 15°</button>
+                  <button type="button" class="chip-btn" id="sticker-layer-down-btn" aria-label="Send sticker backward">Layer ↓</button>
+                  <button type="button" class="chip-btn" id="sticker-layer-up-btn" aria-label="Bring sticker forward">Layer ↑</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Text Tab -->
+            <div class="tab-panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                  <label for="caption-input" style="font-weight:700;font-size:0.9rem;">Caption</label>
+                  <span id="caption-count" style="font-size:0.82rem;color:var(--text-muted);">0 / 40</span>
+                </div>
+                <input type="text" id="caption-input" class="text-input" maxlength="40" placeholder="Add a cute caption..." />
+              </div>
+
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;">Font Style</div>
+                <div class="filters-grid" id="caption-fonts-grid"></div>
+              </div>
+
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;">Text Color</div>
+                <div class="swatches-row" id="caption-colors-row"></div>
+              </div>
+
+              <label class="toggle-row">
+                <span>Stamp today's date</span>
+                <input type="checkbox" id="show-date-toggle" checked />
+              </label>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 5: FINAL ==================== -->
+      <section id="screen-final" class="screen" aria-labelledby="final-heading">
+        <div class="screen-topbar">
+          <button type="button" class="btn btn-secondary btn-sm" id="final-back-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back to Studio
+          </button>
+          <div class="screen-title-group">
+            <h2 id="final-heading">Fresh Out of the Booth!</h2>
+            <p>Save your high-res PNG or share it straight from your device.</p>
+          </div>
+          <div style="width:90px;" aria-hidden="true"></div>
+        </div>
+
+        <div class="final-grid">
+          <div class="card printer-card">
+            <div class="printer-head" aria-hidden="true">
+              <span class="printer-led"></span>
+              <span>FLASHBLOOM PRINT SLOT • READY</span>
+            </div>
+            <div class="printer-slot" aria-hidden="true"></div>
+            <div class="printer-chute">
+              <div class="printer-strip-wrap" id="printer-strip-wrap">
+                <canvas id="final-canvas" aria-label="Final Flashbloom photo print"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card final-actions-card">
+            <h3>Your Print Is Ready</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.93rem;">
+              Exported at sharp print resolution directly on your device—no watermarks, no quality loss.
+            </p>
+            <button type="button" class="btn btn-primary btn-lg" id="final-download-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="download-btn-label">Download PNG</span>
+            </button>
+            <div class="status-pill" id="save-status-text" role="status" aria-live="polite"></div>
+
+            <button type="button" class="btn btn-aqua" id="final-share-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Share Photo
+            </button>
+
+            <button type="button" class="btn btn-secondary" id="final-edit-btn">Edit in Studio</button>
+            <button type="button" class="btn btn-secondary" id="final-start-over-btn">Start Over</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Flashbloom — Strike a pose. Keep the moment.</span>
+        <div class="footer-credit">
+          Made by <a class="footer-author-link" href="https://parrishtarak.vercel.app/" target="_blank" rel="noopener noreferrer">Parrish Tarak</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+    <div class="card modal-box">
+      <h3 id="confirm-title">Delete current photos?</h3>
+      <p id="confirm-desc" style="margin:0;color:var(--text-muted);line-height:1.5;">
+        Going back here will clear the photos you just took. This cannot be undone.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="confirm-cancel-btn">Keep Photos</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirm-ok-btn">Yes, Clear Photos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast & Screen Reader Announcer -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="sr-announcer" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
