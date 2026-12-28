@@ -100,7 +100,20 @@
     { id: 'celestial-tarot', name: 'Tarot Gold', cat: 'party', darkText: false, slotRadius: 14 },
     { id: 'terrazzo-bauhaus', name: 'Bauhaus Geo', cat: 'classic', darkText: true, slotRadius: 0 },
     { id: 'wanted-poster', name: 'Wanted Wild', cat: 'retro', darkText: true, slotRadius: 4 },
-    // 10 Brand-New Custom Illustrated Frames
+    // 12 Brand-New Ultra-Unique Custom Illustrated Frames (142 total)
+    { id: 'stained-denim', name: 'Denim Stitch', cat: 'retro', darkText: false, slotRadius: 10 },
+    { id: 'synth-grid-3d', name: 'Horizon 80s', cat: 'neon', darkText: false, slotRadius: 8 },
+    { id: 'japanese-ukiyoe', name: 'Wave & Sun', cat: 'classic', darkText: true, slotRadius: 6 },
+    { id: 'cinema-clapper', name: 'Film Clapper', cat: 'retro', darkText: false, slotRadius: 4 },
+    { id: 'koi-pond', name: 'Koi & Lily', cat: 'cute', darkText: false, slotRadius: 18 },
+    { id: 'stained-terracotta', name: 'Azulejo Tile', cat: 'party', darkText: true, slotRadius: 10 },
+    { id: 'comic-manga', name: 'Manga Action', cat: 'retro', darkText: true, slotRadius: 2 },
+    { id: 'vinyl-jukebox', name: 'Neon Jukebox', cat: 'party', darkText: false, slotRadius: 14 },
+    { id: 'magic-potion', name: 'Alchemist', cat: 'neon', darkText: false, slotRadius: 12 },
+    { id: 'pixel-rpg-box', name: 'RPG Dialogue', cat: 'neon', darkText: false, slotRadius: 0 },
+    { id: 'origami-fold', name: 'Origami Geo', cat: 'cute', darkText: true, slotRadius: 4 },
+    { id: 'rainbow-prism-glass', name: 'Prism Glass', cat: 'party', darkText: true, slotRadius: 18 },
+    // 10 Custom Illustrated Frames
     { id: 'cassette-jcard', name: 'Cassette 90s', cat: 'retro', darkText: true, slotRadius: 6 },
     { id: 'gameboy-pocket', name: 'Pocket Retro', cat: 'retro', darkText: false, slotRadius: 4 },
     { id: 'passport-stamp', name: 'Passport', cat: 'classic', darkText: true, slotRadius: 6 },
@@ -313,6 +326,7 @@
     layoutId: 'strip-3',
     frameId: 'classic-white',
     frameCategory: 'all',
+    frameQuery: '',
     timerSec: 3,
     facingMode: 'user',
     deviceIndex: 0,
@@ -373,6 +387,10 @@
     setupFrameCountBadge: $('setup-frame-count-badge'),
     setupFrameCats: $('setup-frame-cats'),
     studioFrameCats: $('studio-frame-cats'),
+    setupFrameSearch: $('setup-frame-search'),
+    studioFrameSearch: $('studio-frame-search'),
+    setupRandomFrameBtn: $('setup-random-frame-btn'),
+    studioRandomFrameBtn: $('studio-random-frame-btn'),
     cameraVideo: $('camera-video'),
     cameraViewport: $('camera-viewport'),
     cropGuideBox: $('crop-guide-box'),
@@ -1616,10 +1634,17 @@
     ctx.save();
 
     switch (frameId) {
-      case 'classic-white':
-        ctx.fillStyle = '#FFFFFF';
+      case 'classic-white': {
+        const wg = ctx.createLinearGradient(0, 0, w, h);
+        wg.addColorStop(0, '#FFFFFF');
+        wg.addColorStop(1, '#F7F5F2');
+        ctx.fillStyle = wg;
         ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(36, 18, 58, 0.08)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(26, 26, w - 52, h - 52);
         break;
+      }
 
       case 'film-strip': {
         ctx.fillStyle = '#18181D';
@@ -1794,11 +1819,19 @@
       }
 
       case 'minimal-black': {
-        ctx.fillStyle = '#111115';
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, '#16161C');
+        bg.addColorStop(1, '#0D0D11');
+        ctx.fillStyle = bg;
         ctx.fillRect(0, 0, w, h);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
         ctx.lineWidth = 2;
-        ctx.strokeRect(28, 28, w - 56, h - 56);
+        ctx.strokeRect(26, 26, w - 52, h - 52);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+        ctx.lineWidth = 3;
+        [[26, 26, 1, 1], [w - 26, 26, -1, 1], [26, h - 26, 1, -1], [w - 26, h - 26, -1, -1]].forEach(([cx, cy, sx, sy]) => {
+          ctx.beginPath(); ctx.moveTo(cx, cy + sy * 22); ctx.lineTo(cx, cy); ctx.lineTo(cx + sx * 22, cy); ctx.stroke();
+        });
         break;
       }
 
@@ -2508,6 +2541,283 @@
         }
         break;
       }
+
+      case 'stained-denim': {
+        const dg = ctx.createLinearGradient(0, 0, w, h);
+        dg.addColorStop(0, '#223A5E');
+        dg.addColorStop(0.5, '#1B2F4D');
+        dg.addColorStop(1, '#28456E');
+        ctx.fillStyle = dg;
+        ctx.fillRect(0, 0, w, h);
+        // Subtle diagonal twill weave
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+        ctx.lineWidth = 3;
+        for (let d = -h; d < w + h; d += 22) {
+          ctx.beginPath(); ctx.moveTo(d, 0); ctx.lineTo(d + h, h); ctx.stroke();
+        }
+        // Double golden-amber saddle stitching
+        ctx.strokeStyle = '#F2A93B';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([14, 10]);
+        roundRectPath(ctx, 22, 22, w - 44, h - 44, 18); ctx.stroke();
+        roundRectPath(ctx, 32, 32, w - 64, h - 64, 14); ctx.stroke();
+        ctx.setLineDash([]);
+        // Copper corner rivets
+        [[46, 46], [w - 46, 46], [46, h - 46], [w - 46, h - 46]].forEach(([rx, ry]) => {
+          ctx.fillStyle = '#D97B43';
+          ctx.beginPath(); ctx.arc(rx, ry, 14, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#8C441B';
+          ctx.beginPath(); ctx.arc(rx, ry, 5, 0, Math.PI * 2); ctx.fill();
+        });
+        break;
+      }
+
+      case 'synth-grid-3d': {
+        const sg = ctx.createLinearGradient(0, 0, 0, h);
+        sg.addColorStop(0, '#0B041D');
+        sg.addColorStop(0.65, '#2A0845');
+        sg.addColorStop(1, '#5B1169');
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, 0, w, h);
+        // Stars at top
+        ctx.fillStyle = '#FFFFFF';
+        for (let i = 0; i < 36; i++) {
+          ctx.beginPath(); ctx.arc(((i * 197) % (w - 40)) + 20, ((i * 89) % 240) + 16, 2 + (i % 2), 0, Math.PI * 2); ctx.fill();
+        }
+        // Perspective neon magenta wireframe floor at bottom
+        ctx.strokeStyle = 'rgba(255, 79, 139, 0.55)';
+        ctx.lineWidth = 2.5;
+        const horizonY = h - 220;
+        for (let y = horizonY; y <= h; y += 28) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+        for (let i = -8; i <= 8; i++) {
+          ctx.beginPath(); ctx.moveTo(w / 2 + i * 35, horizonY); ctx.lineTo(w / 2 + i * 160, h); ctx.stroke();
+        }
+        break;
+      }
+
+      case 'japanese-ukiyoe': {
+        ctx.fillStyle = '#F7F0DC';
+        ctx.fillRect(0, 0, w, h);
+        // Vermilion rising sun disc in top-right corner margin
+        ctx.fillStyle = '#D94336';
+        ctx.beginPath(); ctx.arc(w - 64, 54, 34, 0, Math.PI * 2); ctx.fill();
+        // Prussian-blue stylized wave crests along bottom
+        ctx.fillStyle = '#1D4273';
+        ctx.beginPath();
+        ctx.moveTo(0, h); ctx.lineTo(w, h); ctx.lineTo(w, h - 68);
+        for (let x = w; x >= 0; x -= 110) {
+          ctx.quadraticCurveTo(x - 55, h - 110, x - 110, h - 68);
+        }
+        ctx.closePath(); ctx.fill();
+        // Cream wave foam highlight
+        ctx.strokeStyle = '#FFF7F2';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        for (let x = w; x >= 0; x -= 110) {
+          if (x === w) ctx.moveTo(x, h - 68);
+          ctx.quadraticCurveTo(x - 55, h - 110, x - 110, h - 68);
+        }
+        ctx.stroke();
+        // Hanko red seal stamp
+        ctx.fillStyle = '#C83228';
+        roundRectPath(ctx, 42, 34, 38, 38, 6); ctx.fill();
+        ctx.strokeStyle = '#F7F0DC';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(49, 41, 24, 24);
+        break;
+      }
+
+      case 'cinema-clapper': {
+        ctx.fillStyle = '#191A1E';
+        ctx.fillRect(0, 0, w, h);
+        // Top director's clapper diagonal stripes
+        ctx.save();
+        ctx.beginPath(); ctx.rect(0, 0, w, 68); ctx.clip();
+        ctx.fillStyle = '#FFF7F2';
+        for (let x = -80; x < w + 80; x += 96) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0); ctx.lineTo(x + 48, 0); ctx.lineTo(x + 12, 68); ctx.lineTo(x - 36, 68);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(24, 72); ctx.lineTo(w - 24, 72); ctx.stroke();
+        ctx.fillStyle = '#D7DCE6';
+        ctx.font = `700 18px 'Space Mono', monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText('SCENE 01  •  TAKE 04  •  ROLL A', w / 2, h - 32);
+        break;
+      }
+
+      case 'koi-pond': {
+        const kg = ctx.createLinearGradient(0, 0, w, h);
+        kg.addColorStop(0, '#0E4C4A');
+        kg.addColorStop(1, '#146E6A');
+        ctx.fillStyle = kg;
+        ctx.fillRect(0, 0, w, h);
+        // Soft water ripples
+        ctx.strokeStyle = 'rgba(180, 248, 240, 0.25)';
+        ctx.lineWidth = 3;
+        [[64, 64], [w - 68, h - 68]].forEach(([rx, ry]) => {
+          [26, 46, 66].forEach(r => { ctx.beginPath(); ctx.arc(rx, ry, r, 0, Math.PI * 2); ctx.stroke(); });
+        });
+        // Notched green lily pads in corners
+        [[56, 56, 0.3], [w - 56, h - 56, 3.4]].forEach(([lx, ly, ang]) => {
+          ctx.fillStyle = '#38A87A';
+          ctx.beginPath(); ctx.moveTo(lx, ly); ctx.arc(lx, ly, 34, ang, ang + Math.PI * 1.78); ctx.closePath(); ctx.fill();
+        });
+        // Pink lotus blooms
+        drawBlossom(ctx, w - 52, 52, 24, '#FF80B5', '#FFD23F');
+        drawBlossom(ctx, 52, h - 52, 24, '#FF80B5', '#FFD23F');
+        break;
+      }
+
+      case 'stained-terracotta': {
+        ctx.fillStyle = '#FFF8EE';
+        ctx.fillRect(0, 0, w, h);
+        // Mediterranean Azulejo diamond tiles along top, bottom, and sides
+        const ts = 48;
+        for (let x = 0; x < w; x += ts) {
+          [0, h - ts].forEach((ty) => {
+            ctx.fillStyle = (x / ts) % 2 === 0 ? '#1C4E9C' : '#D96B38';
+            ctx.fillRect(x, ty, ts, ts);
+            ctx.fillStyle = '#F7C948';
+            ctx.beginPath();
+            ctx.moveTo(x + ts / 2, ty + 6); ctx.lineTo(x + ts - 6, ty + ts / 2);
+            ctx.lineTo(x + ts / 2, ty + ts - 6); ctx.lineTo(x + 6, ty + ts / 2);
+            ctx.closePath(); ctx.fill();
+          });
+        }
+        ctx.strokeStyle = '#1C4E9C';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(24, 54, w - 48, h - 108);
+        break;
+      }
+
+      case 'comic-manga': {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+        // Dramatic black radial manga speed lines around edges
+        ctx.strokeStyle = '#141218';
+        ctx.lineWidth = 4;
+        const cx = w / 2, cy = h / 2;
+        const maxR = Math.hypot(w, h);
+        for (let i = 0; i < 64; i++) {
+          const ang = (i * Math.PI * 2) / 64;
+          const innerR = Math.min(w, h) * 0.44;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ang) * innerR, cy + Math.sin(ang) * innerR);
+          ctx.lineTo(cx + Math.cos(ang) * maxR, cy + Math.sin(ang) * maxR);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#FFFFFF';
+        roundRectPath(ctx, 42, 42, w - 84, h - 84, 8); ctx.fill();
+        ctx.strokeStyle = '#141218';
+        ctx.lineWidth = 9;
+        ctx.strokeRect(20, 20, w - 40, h - 40);
+        break;
+      }
+
+      case 'vinyl-jukebox': {
+        const jg = ctx.createLinearGradient(0, 0, w, h);
+        jg.addColorStop(0, '#2B0B26');
+        jg.addColorStop(1, '#120514');
+        ctx.fillStyle = jg;
+        ctx.fillRect(0, 0, w, h);
+        // Chrome & glowing neon jukebox arch tubes
+        ctx.strokeStyle = '#D5DCEB';
+        ctx.lineWidth = 10;
+        roundRectPath(ctx, 20, 20, w - 40, h - 40, 34); ctx.stroke();
+        ctx.strokeStyle = '#FF9671';
+        ctx.shadowColor = '#FF9671';
+        ctx.shadowBlur = 18;
+        ctx.lineWidth = 5;
+        roundRectPath(ctx, 34, 34, w - 68, h - 68, 26); ctx.stroke();
+        ctx.shadowBlur = 0;
+        drawSticker(ctx, 'music', 54, 54, 42, -0.1);
+        drawSticker(ctx, 'music', w - 54, 54, 42, 0.1);
+        break;
+      }
+
+      case 'magic-potion': {
+        const mg = ctx.createLinearGradient(0, 0, 0, h);
+        mg.addColorStop(0, '#17102E');
+        mg.addColorStop(1, '#0F262B');
+        ctx.fillStyle = mg;
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#C9A24D';
+        ctx.lineWidth = 5;
+        roundRectPath(ctx, 24, 24, w - 48, h - 48, 22); ctx.stroke();
+        // Glowing cyan arcane corner runes & sparkles
+        ctx.fillStyle = '#2ED9C3';
+        ctx.shadowColor = '#2ED9C3';
+        ctx.shadowBlur = 14;
+        [[50, 50], [w - 50, 50], [50, h - 50], [w - 50, h - 50]].forEach(([sx, sy]) => {
+          drawFourPointStar(ctx, sx, sy, 18, 5); ctx.fill();
+        });
+        ctx.shadowBlur = 0;
+        break;
+      }
+
+      case 'pixel-rpg-box': {
+        const rg = ctx.createLinearGradient(0, 0, 0, h);
+        rg.addColorStop(0, '#1A329E');
+        rg.addColorStop(1, '#0B1654');
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, w, h);
+        // Classic 16-bit double beveled white/silver pixel border
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(20, 20, w - 40, h - 40);
+        ctx.strokeStyle = '#7AA2FF';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(32, 32, w - 64, h - 64);
+        ctx.fillStyle = '#FFD23F';
+        ctx.font = `700 20px 'Space Mono', monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText('★ LVL 99  •  HP 999/999 ★', w / 2, 68);
+        break;
+      }
+
+      case 'origami-fold': {
+        ctx.fillStyle = '#FFF9F2';
+        ctx.fillRect(0, 0, w, h);
+        const triCols = ['#FF9671', '#2ED9C3', '#7B5CFF', '#FFD23F', '#FF4F8B'];
+        // Crisp folded paper triangles along top & bottom borders
+        for (let x = 0, i = 0; x < w; x += 80, i++) {
+          ctx.fillStyle = triCols[i % triCols.length];
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 80, 0); ctx.lineTo(x + 40, 48); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = triCols[(i + 2) % triCols.length];
+          ctx.beginPath(); ctx.moveTo(x, h); ctx.lineTo(x + 80, h); ctx.lineTo(x + 40, h - 48); ctx.closePath(); ctx.fill();
+        }
+        break;
+      }
+
+      case 'rainbow-prism-glass': {
+        const pg = ctx.createLinearGradient(0, 0, w, h);
+        pg.addColorStop(0, '#FFF5FA');
+        pg.addColorStop(0.28, '#E6FBFF');
+        pg.addColorStop(0.58, '#FFF9E2');
+        pg.addColorStop(1, '#EFE8FF');
+        ctx.fillStyle = pg;
+        ctx.fillRect(0, 0, w, h);
+        // Prismatic diagonal refraction beams across margins
+        const beamCols = ['rgba(255,79,139,0.22)', 'rgba(46,217,195,0.24)', 'rgba(123,92,255,0.22)', 'rgba(255,210,63,0.25)'];
+        beamCols.forEach((col, i) => {
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.moveTo(i * 180, 0); ctx.lineTo(i * 180 + 95, 0);
+          ctx.lineTo(i * 180 - 240, h); ctx.lineTo(i * 180 - 335, h);
+          ctx.closePath(); ctx.fill();
+        });
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 8;
+        roundRectPath(ctx, 22, 22, w - 44, h - 44, 24); ctx.stroke();
+        break;
+      }
     }
   }
 
@@ -2605,9 +2915,36 @@
       ctx.strokeStyle = '#8F96A3';
       ctx.lineWidth = 5;
       ctx.strokeRect(slot.x, slot.y, slot.w, slot.h);
-    } else if (frameId === 'candy-wrapper') {
+    } else if (frameId === 'candy-wrapper' || frameId === 'rainbow-prism-glass') {
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 7;
+      roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
+      ctx.stroke();
+    } else if (frameId === 'stained-denim') {
+      ctx.strokeStyle = '#F2A93B';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([12, 8]);
+      roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    } else if (frameId === 'synth-grid-3d' || frameId === 'vinyl-jukebox') {
+      ctx.strokeStyle = '#FF4F8B';
+      ctx.shadowColor = '#FF4F8B';
+      ctx.shadowBlur = 12;
+      ctx.lineWidth = 4;
+      roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
+      ctx.stroke();
+    } else if (frameId === 'comic-manga' || frameId === 'cinema-clapper') {
+      ctx.strokeStyle = frameId === 'comic-manga' ? '#141218' : '#FFF7F2';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(slot.x, slot.y, slot.w, slot.h);
+    } else if (frameId === 'pixel-rpg-box') {
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(slot.x, slot.y, slot.w, slot.h);
+    } else if (frameId === 'magic-potion') {
+      ctx.strokeStyle = '#2ED9C3';
+      ctx.lineWidth = 4;
       roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
       ctx.stroke();
     } else {
@@ -3073,12 +3410,28 @@
   }
 
   function applyFrameCategoryFilter(container) {
+    if (!container) return;
+    const q = (state.frameQuery || '').trim().toLowerCase();
     container.querySelectorAll('[data-frame-id]').forEach((btn) => {
-      btn.hidden = state.frameCategory !== 'all' && btn.dataset.frameCat !== state.frameCategory;
+      const catMatch = state.frameCategory === 'all' || btn.dataset.frameCat === state.frameCategory;
+      const nameMatch = !q || (btn.dataset.frameName || '').toLowerCase().includes(q);
+      btn.hidden = !(catMatch && nameMatch);
     });
     document.querySelectorAll('[data-frame-cat-btn]').forEach((b) => {
       b.classList.toggle('selected', b.dataset.frameCatBtn === state.frameCategory);
     });
+  }
+
+  function pickRandomFrame(onPick) {
+    const q = (state.frameQuery || '').trim().toLowerCase();
+    const pool = FRAMES.filter(f =>
+      (state.frameCategory === 'all' || f.cat === state.frameCategory) &&
+      (!q || f.name.toLowerCase().includes(q))
+    );
+    const list = pool.length > 0 ? pool : FRAMES;
+    const choices = list.length > 1 ? list.filter(f => f.id !== state.frameId) : list;
+    const pick = choices[Math.floor(Math.random() * choices.length)];
+    if (pick) onPick(pick.id);
   }
 
   function buildFrameCategoryBar(catContainer, gridContainer) {
@@ -3115,6 +3468,7 @@
       btn.className = 'choice-card frame-thumb-card';
       btn.dataset.frameId = frame.id;
       btn.dataset.frameCat = frame.cat || 'classic';
+      btn.dataset.frameName = frame.name;
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', String(state.frameId === frame.id));
       if (state.frameId === frame.id) btn.classList.add('selected');
@@ -3228,6 +3582,49 @@
       updateFrameSelectionUI();
       renderSetupPreview();
     });
+
+    if (dom.setupFrameSearch) {
+      dom.setupFrameSearch.addEventListener('input', () => {
+        state.frameQuery = dom.setupFrameSearch.value;
+        if (dom.studioFrameSearch) dom.studioFrameSearch.value = state.frameQuery;
+        applyFrameCategoryFilter(dom.setupFramesGrid);
+        applyFrameCategoryFilter(dom.studioFramesGrid);
+      });
+    }
+
+    if (dom.studioFrameSearch) {
+      dom.studioFrameSearch.addEventListener('input', () => {
+        state.frameQuery = dom.studioFrameSearch.value;
+        if (dom.setupFrameSearch) dom.setupFrameSearch.value = state.frameQuery;
+        applyFrameCategoryFilter(dom.setupFramesGrid);
+        applyFrameCategoryFilter(dom.studioFramesGrid);
+      });
+    }
+
+    if (dom.setupRandomFrameBtn) {
+      dom.setupRandomFrameBtn.addEventListener('click', () => {
+        pickRandomFrame((fid) => {
+          state.frameId = fid;
+          updateFrameSelectionUI();
+          renderSetupPreview();
+          const card = dom.setupFramesGrid.querySelector(`[data-frame-id="${fid}"]`);
+          if (card) card.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
+        });
+      });
+    }
+
+    if (dom.studioRandomFrameBtn) {
+      dom.studioRandomFrameBtn.addEventListener('click', () => {
+        pickRandomFrame((fid) => {
+          state.frameId = fid;
+          updateFrameSelectionUI();
+          pushHistory();
+          renderStudioCanvas();
+          const card = dom.studioFramesGrid.querySelector(`[data-frame-id="${fid}"]`);
+          if (card) card.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
+        });
+      });
+    }
 
     dom.setupTimerRow.querySelectorAll('[data-timer]').forEach((btn) => {
       btn.addEventListener('click', () => {

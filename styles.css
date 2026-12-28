@@ -692,6 +692,31 @@ html[data-theme="dark"] .sample-strip-card {
   z-index: 5;
 }
 
+.sample-hover-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%) translateY(6px);
+  background: linear-gradient(135deg, var(--pink), var(--violet));
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(36, 18, 58, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.25s var(--ease-bounce);
+}
+
+.sample-strip-card:hover .sample-hover-tag,
+.sample-strip-card:focus-visible .sample-hover-tag {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 /* Pick, Pose, Download Cards */
 .steps-grid {
   display: grid;
@@ -713,14 +738,19 @@ html[data-theme="dark"] .sample-strip-card {
 }
 
 .feature-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
   color: #FFFFFF;
+  box-shadow: 0 10px 22px -6px rgba(123, 92, 255, 0.35);
+  transition: transform 0.3s var(--ease-bounce);
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.08) rotate(-4deg);
 }
 
 .fi-pink { background: linear-gradient(135deg, var(--pink), var(--peach)); }
@@ -798,6 +828,13 @@ html[data-theme="dark"] .section-badge {
 .choice-card.selected {
   border-color: var(--pink);
   box-shadow: 0 0 0 3px rgba(255, 79, 139, 0.25), var(--shadow-card);
+  animation: cardSelectPop 0.28s var(--ease-bounce);
+}
+
+@keyframes cardSelectPop {
+  0% { transform: scale(0.95); }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); }
 }
 
 .choice-card.selected::after {
@@ -827,6 +864,47 @@ html[data-theme="dark"] .section-badge {
 .choice-card .card-sub {
   font-size: 0.78rem;
   color: var(--text-muted);
+}
+
+.frame-tools-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.frame-search-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-surface-strong);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.frame-search-input:focus {
+  outline: none;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(123, 92, 255, 0.18);
+}
+
+.random-pill {
+  background: linear-gradient(135deg, rgba(255, 210, 63, 0.35), rgba(255, 150, 113, 0.35));
+  color: var(--text-main);
+  border-color: rgba(255, 150, 113, 0.55);
+  flex-shrink: 0;
+}
+
+.random-pill:hover {
+  background: linear-gradient(135deg, var(--yellow), var(--peach));
+  color: var(--plum);
+  border-color: transparent;
 }
 
 .frame-cats-bar {
@@ -1343,9 +1421,11 @@ html[data-theme="dark"] .section-badge {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-subtle);
+  background-color: var(--bg-subtle);
+  background-image: radial-gradient(rgba(123, 92, 255, 0.14) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
   border-radius: 20px;
-  padding: 16px;
+  padding: 18px;
   border: 1px solid var(--border-soft);
   min-height: 340px;
 }
