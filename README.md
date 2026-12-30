@@ -2,7 +2,9 @@
 
 **Strike a pose. Keep the moment.**
 
-Flashbloom is a photo booth that runs entirely in your browser. Pick a layout, snap a strip with a countdown timer, dress it up with 142 hand-crafted frames, filters, stickers and a caption, then download a sharp, print-ready PNG. No sign-up, no tracking, no uploads.
+Flashbloom is a photo booth that runs entirely in your browser. Pick a layout, snap a strip with a countdown timer, dress it up with 156 hand-crafted frames, filters, stickers and a caption, then download a sharp, print-ready PNG. No sign-up, no tracking, no uploads.
+
+Live site: [https://iamparrish.github.io/Flashbloom/](https://iamparrish.github.io/Flashbloom/)
 
 ![HTML](https://img.shields.io/badge/HTML5-orange)
 ![CSS](https://img.shields.io/badge/CSS3-blue)
@@ -20,9 +22,9 @@ Flashbloom is a photo booth that runs entirely in your browser. Pick a layout, s
 - **Retake** any single shot, or retake them all
 
 ### 🖼️ Studio
-- **142 frames** (58 bespoke + 84 themed) across 5 categories: Classic, Neon, Cute, Retro and Party, with search and a "Surprise Me" random pick
+- **156 frames** (72 bespoke + 84 themed) across 5 categories: Classic, Neon, Cute, Retro and Party, with search and a "Surprise Me" random pick
 - **8 filters** (Original, Black & White, Sepia, Vintage, Warm, Cool, Soft Glow, High Contrast) with an intensity slider
-- **Sticker editor** with 24 stickers. Drag to move, use the corner handle to resize and rotate, and reorder layers
+- **Sticker editor** with 28 stickers. Drag to move, use the corner handle to resize and rotate, and reorder layers
 - **Captions** in 4 font styles (Playful, Clean, Handwritten, Editorial) and 8 text colors, plus an optional date stamp
 - **Undo / Redo** (up to 40 steps) and **Reset Edits**
 - Live **canvas preview** that matches the exported print
