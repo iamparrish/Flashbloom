@@ -87,6 +87,21 @@
     { id: 'film-strip', name: 'Film Strip', cat: 'retro', darkText: false, slotRadius: 4 },
     { id: 'polaroid', name: 'Polaroid', cat: 'classic', darkText: true, slotRadius: 2 },
     { id: 'neon-glow', name: 'Neon Glow', cat: 'neon', darkText: false, slotRadius: 14 },
+    // 14 Cute & Lovely Custom Illustrated Frames (156 total!)
+    { id: 'strawberry-shortcake', name: 'Berry Cake', cat: 'cute', darkText: true, slotRadius: 20 },
+    { id: 'boba-cafe', name: 'Boba Shop', cat: 'cute', darkText: true, slotRadius: 16 },
+    { id: 'teddy-picnic', name: 'Teddy Bear', cat: 'cute', darkText: true, slotRadius: 18 },
+    { id: 'bunny-clouds', name: 'Bunny Sky', cat: 'cute', darkText: true, slotRadius: 22 },
+    { id: 'froggy-garden', name: 'Froggy Pond', cat: 'cute', darkText: true, slotRadius: 18 },
+    { id: 'cat-cafe', name: 'Kitty Paws', cat: 'cute', darkText: true, slotRadius: 18 },
+    { id: 'love-letter', name: 'Love Letter', cat: 'cute', darkText: true, slotRadius: 10 },
+    { id: 'tulip-bouquet', name: 'Tulip Vase', cat: 'cute', darkText: true, slotRadius: 16 },
+    { id: 'starry-dreamcatch', name: 'Dreamy Moon', cat: 'cute', darkText: false, slotRadius: 18 },
+    { id: 'fairycore-mushroom', name: 'Toadstool', cat: 'cute', darkText: true, slotRadius: 16 },
+    { id: 'coquette-pearls', name: 'Coquette Lace', cat: 'cute', darkText: true, slotRadius: 20 },
+    { id: 'honey-pancakes', name: 'Honey Toast', cat: 'cute', darkText: true, slotRadius: 16 },
+    { id: 'mermaid-shell', name: 'Pearl Shell', cat: 'cute', darkText: true, slotRadius: 20 },
+    { id: 'cherry-soda', name: 'Cherry Fizz', cat: 'cute', darkText: true, slotRadius: 18 },
     // 12 Unique Showstopper Frames (featured early for instant discovery!)
     { id: 'kpop-photocard', name: 'K-Pop Deco', cat: 'cute', darkText: true, slotRadius: 18 },
     { id: 'retro-os95', name: 'Window 95', cat: 'retro', darkText: true, slotRadius: 0 },
@@ -2818,6 +2833,251 @@
         roundRectPath(ctx, 22, 22, w - 44, h - 44, 24); ctx.stroke();
         break;
       }
+
+      case 'strawberry-shortcake': {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#FFF5F8');
+        g.addColorStop(1, '#FFE0EB');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Whipped-cream frosting scallops along top & bottom
+        ctx.fillStyle = '#FFFFFF';
+        for (let x = 22; x < w + 22; x += 48) {
+          ctx.beginPath(); ctx.arc(x, 22, 28, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x, h - 22, 28, 0, Math.PI * 2); ctx.fill();
+        }
+        // Colorful cake sprinkles in margins
+        const spCols = ['#FF4F8B', '#2ED9C3', '#FFD23F', '#7B5CFF'];
+        for (let i = 0; i < 44; i++) {
+          ctx.save();
+          ctx.fillStyle = spCols[i % spCols.length];
+          ctx.translate(((i * 197) % (w - 40)) + 20, ((i * 313) % (h - 40)) + 20);
+          ctx.rotate(i * 0.9);
+          roundRectPath(ctx, -7, -3, 14, 6, 3); ctx.fill();
+          ctx.restore();
+        }
+        break;
+      }
+
+      case 'boba-cafe': {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#FBF1E3');
+        g.addColorStop(1, '#EED6B8');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Glossy brown tapioca pearls clustered along bottom & top margins
+        for (let i = 0; i < 24; i++) {
+          const px = 42 + ((i * 97) % (w - 84));
+          const py = i % 2 === 0 ? h - 28 - (i % 3) * 14 : 28 + (i % 3) * 10;
+          ctx.fillStyle = '#3B231A';
+          ctx.beginPath(); ctx.arc(px, py, 13, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.45)';
+          ctx.beginPath(); ctx.arc(px - 4, py - 4, 4, 0, Math.PI * 2); ctx.fill();
+        }
+        break;
+      }
+
+      case 'teddy-picnic': {
+        ctx.fillStyle = '#FFF5E8';
+        ctx.fillRect(0, 0, w, h);
+        const sq = 44;
+        ctx.fillStyle = 'rgba(212, 154, 106, 0.28)';
+        for (let x = 0; x < w; x += sq * 2) ctx.fillRect(x, 0, sq, h);
+        for (let y = 0; y < h; y += sq * 2) ctx.fillRect(0, y, w, sq);
+        ctx.fillStyle = '#FFF9F0';
+        roundRectPath(ctx, 44, 44, w - 88, h - 88, 24); ctx.fill();
+        ctx.strokeStyle = '#C9895B';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([12, 10]);
+        roundRectPath(ctx, 44, 44, w - 88, h - 88, 24); ctx.stroke();
+        ctx.setLineDash([]);
+        break;
+      }
+
+      case 'bunny-clouds': {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#FFD6EC');
+        g.addColorStop(0.5, '#EAF7FF');
+        g.addColorStop(1, '#E6DEFF');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#FFFFFF';
+        for (let x = 24; x < w + 24; x += 84) {
+          ctx.beginPath(); ctx.arc(x, 18, 40, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x + 12, h - 16, 42, 0, Math.PI * 2); ctx.fill();
+        }
+        break;
+      }
+
+      case 'froggy-garden': {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#E9FBE5');
+        g.addColorStop(1, '#CFF4D2');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#6CC27A';
+        ctx.lineWidth = 6;
+        roundRectPath(ctx, 24, 24, w - 48, h - 48, 26); ctx.stroke();
+        break;
+      }
+
+      case 'cat-cafe': {
+        ctx.fillStyle = '#FFF3EA';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#FFB38E';
+        ctx.lineWidth = 5;
+        roundRectPath(ctx, 24, 24, w - 48, h - 48, 24); ctx.stroke();
+        // Pastel paw prints scattered in outer borders
+        for (let i = 0; i < 16; i++) {
+          const px = 44 + ((i * 157) % (w - 88));
+          const py = i % 2 === 0 ? 44 : h - 44;
+          drawSticker(ctx, 'paw', px, py, 28, (i % 3 - 1) * 0.3);
+        }
+        break;
+      }
+
+      case 'love-letter': {
+        ctx.fillStyle = '#FFF5F7';
+        ctx.fillRect(0, 0, w, h);
+        // Romantic striped airmail / ribbon trim
+        for (let x = 0; x < w; x += 64) {
+          ctx.fillStyle = (x / 64) % 2 === 0 ? '#FF4F8B' : '#FFB6C9';
+          ctx.fillRect(x, 0, 44, 14);
+          ctx.fillRect(x, h - 14, 44, 14);
+        }
+        ctx.strokeStyle = '#F5B8C8';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(28, 28, w - 56, h - 56);
+        break;
+      }
+
+      case 'tulip-bouquet': {
+        ctx.fillStyle = '#FFFDF5';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#A8D5A2';
+        ctx.lineWidth = 4;
+        roundRectPath(ctx, 26, 26, w - 52, h - 52, 22); ctx.stroke();
+        break;
+      }
+
+      case 'starry-dreamcatch': {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#2B1F54');
+        g.addColorStop(0.55, '#4A317A');
+        g.addColorStop(1, '#754688');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 48; i++) {
+          ctx.fillStyle = i % 2 === 0 ? '#FFD23F' : '#FFD6EC';
+          drawFourPointStar(ctx, ((i * 193) % (w - 40)) + 20, ((i * 277) % (h - 40)) + 20, 10 + (i % 3) * 3, 3);
+          ctx.fill();
+        }
+        break;
+      }
+
+      case 'fairycore-mushroom': {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#F4FAE8');
+        g.addColorStop(1, '#E2F2D5');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Firefly glow dots
+        for (let i = 0; i < 28; i++) {
+          ctx.fillStyle = i % 2 === 0 ? '#FFD23F' : '#FF80B5';
+          ctx.globalAlpha = 0.65;
+          ctx.beginPath(); ctx.arc(((i * 211) % (w - 40)) + 20, ((i * 307) % (h - 40)) + 20, 6, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        break;
+      }
+
+      case 'coquette-pearls': {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#FFEBF2');
+        g.addColorStop(0.5, '#FFF7FA');
+        g.addColorStop(1, '#FFDDE9');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Double pearl-bead chain around outer border
+        for (let x = 28; x < w - 16; x += 32) {
+          [22, h - 22].forEach(py => {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(x, py, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 79, 139, 0.25)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          });
+        }
+        for (let y = 44; y < h - 32; y += 32) {
+          [22, w - 22].forEach(px => {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(px, y, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 79, 139, 0.25)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          });
+        }
+        break;
+      }
+
+      case 'honey-pancakes': {
+        ctx.fillStyle = '#FFF3CC';
+        ctx.fillRect(0, 0, w, h);
+        // Golden waffle grid lines
+        ctx.strokeStyle = 'rgba(217, 148, 43, 0.25)';
+        ctx.lineWidth = 3;
+        for (let x = 28; x < w; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = 28; y < h; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+        // Golden honey drip along top edge
+        ctx.fillStyle = '#FFB703';
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, 30);
+        for (let x = w; x >= 0; x -= 64) {
+          ctx.quadraticCurveTo(x - 16, 56 + ((x * 3) % 20), x - 32, 30);
+          ctx.quadraticCurveTo(x - 48, 16, x - 64, 30);
+        }
+        ctx.closePath(); ctx.fill();
+        break;
+      }
+
+      case 'mermaid-shell': {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#D7FCF7');
+        g.addColorStop(0.5, '#EADFFF');
+        g.addColorStop(1, '#FFE4F2');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Rising pearl bubbles along margins
+        for (let i = 0; i < 24; i++) {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+          ctx.strokeStyle = '#2ED9C3';
+          ctx.lineWidth = 2;
+          const bx = 36 + ((i * 173) % (w - 72));
+          const by = 36 + ((i * 257) % (h - 72));
+          ctx.beginPath(); ctx.arc(bx, by, 7 + (i % 4) * 3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+        break;
+      }
+
+      case 'cherry-soda': {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#FFE3EE');
+        g.addColorStop(1, '#FFC7DC');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Effervescent fizz bubbles
+        for (let i = 0; i < 36; i++) {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+          ctx.beginPath();
+          ctx.arc(((i * 181) % (w - 40)) + 20, ((i * 263) % (h - 40)) + 20, 5 + (i % 4) * 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Candy striped diner rim
+        ctx.strokeStyle = '#FF4F8B';
+        ctx.lineWidth = 6;
+        roundRectPath(ctx, 22, 22, w - 44, h - 44, 24); ctx.stroke();
+        break;
+      }
     }
   }
 
@@ -2945,6 +3205,26 @@
     } else if (frameId === 'magic-potion') {
       ctx.strokeStyle = '#2ED9C3';
       ctx.lineWidth = 4;
+      roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
+      ctx.stroke();
+    } else if (['strawberry-shortcake', 'love-letter', 'coquette-pearls', 'cherry-soda'].includes(frameId)) {
+      ctx.strokeStyle = '#FF4F8B';
+      ctx.lineWidth = 4;
+      roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
+      ctx.stroke();
+    } else if (['boba-cafe', 'teddy-picnic', 'honey-pancakes'].includes(frameId)) {
+      ctx.strokeStyle = '#C9895B';
+      ctx.lineWidth = 4;
+      roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
+      ctx.stroke();
+    } else if (['froggy-garden', 'tulip-bouquet', 'fairycore-mushroom'].includes(frameId)) {
+      ctx.strokeStyle = '#6CC27A';
+      ctx.lineWidth = 4;
+      roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
+      ctx.stroke();
+    } else if (['bunny-clouds', 'cat-cafe', 'mermaid-shell', 'starry-dreamcatch'].includes(frameId)) {
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 6;
       roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
       ctx.stroke();
     } else {
@@ -3099,6 +3379,148 @@
       ctx.font = `700 18px 'Space Mono', monospace`;
       ctx.textAlign = 'center';
       ctx.fillText('PURE VIBES', w - 117, h - 58);
+    } else if (frameId === 'strawberry-shortcake') {
+      // Cute strawberries in top & bottom corners
+      [[50, 52], [w - 50, 52], [50, h - 52], [w - 50, h - 52]].forEach(([sx, sy]) => {
+        ctx.fillStyle = '#FF3B6B';
+        ctx.beginPath(); ctx.ellipse(sx, sy + 4, 15, 18, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#2ED9C3';
+        ctx.beginPath(); ctx.ellipse(sx - 6, sy - 12, 8, 4, -0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(sx + 6, sy - 12, 8, 4, 0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFD23F';
+        ctx.beginPath(); ctx.arc(sx - 4, sy + 2, 1.8, 0, Math.PI * 2); ctx.arc(sx + 5, sy + 6, 1.8, 0, Math.PI * 2); ctx.fill();
+      });
+    } else if (frameId === 'boba-cafe') {
+      drawSticker(ctx, 'boba', 52, 54, 52, -0.15);
+      drawSticker(ctx, 'boba', w - 52, 54, 52, 0.15);
+      drawSticker(ctx, 'heart-pink', 50, h - 50, 38, -0.1);
+      drawSticker(ctx, 'heart-pink', w - 50, h - 50, 38, 0.1);
+    } else if (frameId === 'teddy-picnic') {
+      // Cute code-drawn teddy bear faces in top corners
+      [[56, 52], [w - 56, 52]].forEach(([bx, by]) => {
+        ctx.fillStyle = '#B87344';
+        ctx.beginPath(); ctx.arc(bx - 16, by - 14, 9, 0, Math.PI * 2); ctx.arc(bx + 16, by - 14, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx, by, 20, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#F7DEC2';
+        ctx.beginPath(); ctx.ellipse(bx, by + 5, 9, 7, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#24123A';
+        ctx.beginPath(); ctx.arc(bx - 7, by - 4, 2.5, 0, Math.PI * 2); ctx.arc(bx + 7, by - 4, 2.5, 0, Math.PI * 2); ctx.arc(bx, by + 3, 3, 0, Math.PI * 2); ctx.fill();
+      });
+      drawSticker(ctx, 'heart-pink', 52, h - 50, 38, -0.1);
+      drawSticker(ctx, 'heart-pink', w - 52, h - 50, 38, 0.1);
+    } else if (frameId === 'bunny-clouds') {
+      // Cute bunny heads in top corners
+      [[56, 58], [w - 56, 58]].forEach(([bx, by]) => {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#FF96C5';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(bx - 8, by - 24, 6, 15, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(bx + 8, by - 24, 6, 15, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(bx, by, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FF80B5';
+        ctx.beginPath(); ctx.arc(bx - 8, by + 4, 3.5, 0, Math.PI * 2); ctx.arc(bx + 8, by + 4, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#24123A';
+        ctx.beginPath(); ctx.arc(bx - 5, by - 2, 2.2, 0, Math.PI * 2); ctx.arc(bx + 5, by - 2, 2.2, 0, Math.PI * 2); ctx.fill();
+      });
+    } else if (frameId === 'froggy-garden') {
+      // Smiling pastel froggy faces in top corners
+      [[56, 56], [w - 56, 56]].forEach(([fx, fy]) => {
+        ctx.fillStyle = '#6CC27A';
+        ctx.beginPath(); ctx.arc(fx - 11, fy - 12, 8, 0, Math.PI * 2); ctx.arc(fx + 11, fy - 12, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(fx, fy, 20, 15, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#24123A';
+        ctx.beginPath(); ctx.arc(fx - 11, fy - 12, 3.2, 0, Math.PI * 2); ctx.arc(fx + 11, fy - 12, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FF80B5';
+        ctx.beginPath(); ctx.arc(fx - 10, fy + 2, 3.5, 0, Math.PI * 2); ctx.arc(fx + 10, fy + 2, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#24123A'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(fx, fy + 1, 6, 0.2, Math.PI - 0.2); ctx.stroke();
+      });
+      drawBlossom(ctx, 50, h - 50, 20, '#FFFFFF', '#FFD23F');
+      drawBlossom(ctx, w - 50, h - 50, 20, '#FFFFFF', '#FFD23F');
+    } else if (frameId === 'cat-cafe') {
+      // Cute kitty faces peeking from top corners
+      [[56, 54], [w - 56, 54]].forEach(([cx, cy]) => {
+        ctx.fillStyle = '#FF9671';
+        ctx.beginPath(); ctx.moveTo(cx - 16, cy - 4); ctx.lineTo(cx - 18, cy - 24); ctx.lineTo(cx - 3, cy - 14); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(cx + 16, cy - 4); ctx.lineTo(cx + 18, cy - 24); ctx.lineTo(cx + 3, cy - 14); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#FFF7F2';
+        ctx.strokeStyle = '#FF9671'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(cx, cy, 18, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#24123A';
+        ctx.beginPath(); ctx.arc(cx - 6, cy - 2, 2.3, 0, Math.PI * 2); ctx.arc(cx + 6, cy - 2, 2.3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FF4F8B';
+        ctx.beginPath(); ctx.arc(cx, cy + 2, 2.6, 0, Math.PI * 2); ctx.fill();
+      });
+    } else if (frameId === 'love-letter') {
+      // Crimson wax heart seal in bottom-right corner
+      ctx.fillStyle = '#D92B5A';
+      ctx.beginPath(); ctx.arc(w - 64, h - 58, 28, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#B01E46'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = '#FFF0F4';
+      drawHeartShape(ctx, w - 64, h - 58, 22); ctx.fill();
+      drawSticker(ctx, 'heart-pink', 52, 52, 40, -0.15);
+      drawSticker(ctx, 'kiss', w - 54, 52, 44, 0.12);
+    } else if (frameId === 'tulip-bouquet') {
+      // Hand-drawn tulip blooms in all 4 corners
+      [
+        [50, 54, '#FF4F8B'], [w - 50, 54, '#FF9671'],
+        [50, h - 50, '#7B5CFF'], [w - 50, h - 50, '#FF4F8B']
+      ].forEach(([tx, ty, col]) => {
+        ctx.strokeStyle = '#5CA86E'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(tx, ty + 6); ctx.lineTo(tx, ty + 24); ctx.stroke();
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(tx, ty, 13, 0, Math.PI);
+        ctx.lineTo(tx - 13, ty - 12); ctx.lineTo(tx - 5, ty - 4);
+        ctx.lineTo(tx, ty - 15); ctx.lineTo(tx + 5, ty - 4);
+        ctx.lineTo(tx + 13, ty - 12);
+        ctx.closePath(); ctx.fill();
+      });
+    } else if (frameId === 'starry-dreamcatch') {
+      ctx.fillStyle = '#FFD23F';
+      ctx.beginPath(); ctx.arc(56, 52, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#2B1F54';
+      ctx.beginPath(); ctx.arc(65, 46, 19, 0, Math.PI * 2); ctx.fill();
+      drawSticker(ctx, 'sparkle-gold', w - 52, 52, 44, 0);
+      drawSticker(ctx, 'sparkle-gold', 52, h - 52, 40, 0.2);
+    } else if (frameId === 'fairycore-mushroom') {
+      // Cute red-spotted toadstool mushrooms in corners
+      [[54, 58], [w - 54, 58], [54, h - 50], [w - 54, h - 50]].forEach(([mx, my]) => {
+        ctx.fillStyle = '#FFF3DF';
+        roundRectPath(ctx, mx - 7, my - 2, 14, 20, 5); ctx.fill();
+        ctx.fillStyle = '#FF4F6D';
+        ctx.beginPath(); ctx.arc(mx, my, 20, Math.PI, 0); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(mx - 7, my - 8, 3.5, 0, Math.PI * 2); ctx.arc(mx + 6, my - 10, 3, 0, Math.PI * 2); ctx.fill();
+      });
+    } else if (frameId === 'coquette-pearls') {
+      drawSticker(ctx, 'bow', 54, 52, 52, -0.2);
+      drawSticker(ctx, 'bow', w - 54, 52, 52, 0.2);
+      drawSticker(ctx, 'heart-pink', 52, h - 50, 40, -0.15);
+      drawSticker(ctx, 'heart-pink', w - 52, h - 50, 40, 0.15);
+    } else if (frameId === 'honey-pancakes') {
+      // Cute little bees in top corners
+      [[54, 56], [w - 54, 56]].forEach(([bx, by]) => {
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.beginPath(); ctx.ellipse(bx - 6, by - 12, 8, 5, -0.5, 0, Math.PI * 2); ctx.ellipse(bx + 6, by - 12, 8, 5, 0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFD23F';
+        ctx.beginPath(); ctx.ellipse(bx, by, 13, 10, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#24123A';
+        ctx.fillRect(bx - 4, by - 8, 3, 16); ctx.fillRect(bx + 3, by - 8, 3, 16);
+      });
+    } else if (frameId === 'mermaid-shell') {
+      // Scalloped pastel seashells in corners
+      [[52, 54], [w - 52, 54], [52, h - 52], [w - 52, h - 52]].forEach(([sx, sy]) => {
+        ctx.fillStyle = '#FFB6D5';
+        ctx.beginPath(); ctx.arc(sx, sy + 6, 20, Math.PI, 0); ctx.lineTo(sx, sy + 14); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#FFF7F2'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(sx, sy + 12); ctx.lineTo(sx - 10, sy - 6); ctx.moveTo(sx, sy + 12); ctx.lineTo(sx + 10, sy - 6); ctx.stroke();
+      });
+    } else if (frameId === 'cherry-soda') {
+      drawSticker(ctx, 'cherry', 52, 54, 50, -0.15);
+      drawSticker(ctx, 'cherry', w - 52, 54, 50, 0.15);
+      drawSticker(ctx, 'sparkle-gold', 52, h - 50, 40, 0);
+      drawSticker(ctx, 'sparkle-gold', w - 52, h - 50, 40, 0.2);
     } else {
       const spec = FRAME_SPEC_MAP.get(frameId);
       if (spec) drawThemedFrameFg(ctx, spec, layout);
