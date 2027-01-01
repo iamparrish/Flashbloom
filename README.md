@@ -2,7 +2,7 @@
 
 **Strike a pose. Keep the moment.**
 
-Flashbloom is a photo booth that runs entirely in your browser. Pick a layout, snap a strip with a countdown timer, dress it up with 156 hand-crafted frames, filters, stickers and a caption, then download a sharp, print-ready PNG. No sign-up, no tracking, no uploads.
+Flashbloom is a photo booth that runs entirely in your browser. Pick a layout, snap a strip with a countdown timer, dress it up with 96 custom-illustrated frames, filters, stickers and a caption, then download a sharp, print-ready PNG. No sign-up, no tracking, no uploads.
 
 Live site: [https://iamparrish.github.io/Flashbloom/](https://iamparrish.github.io/Flashbloom/)
 
@@ -22,7 +22,7 @@ Live site: [https://iamparrish.github.io/Flashbloom/](https://iamparrish.github.
 - **Retake** any single shot, or retake them all
 
 ### 🖼️ Studio
-- **156 frames** (72 bespoke + 84 themed) across 5 categories: Classic, Neon, Cute, Retro and Party, with search and a "Surprise Me" random pick
+- **96 custom frames** across 5 categories: Classic, Neon, Cute, Retro and Party, with search and a "Surprise Me" random pick
 - **8 filters** (Original, Black & White, Sepia, Vintage, Warm, Cool, Soft Glow, High Contrast) with an intensity slider
 - **Sticker editor** with 28 stickers. Drag to move, use the corner handle to resize and rotate, and reorder layers
 - **Captions** in 4 font styles (Playful, Clean, Handwritten, Editorial) and 8 text colors, plus an optional date stamp

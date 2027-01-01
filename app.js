@@ -87,7 +87,7 @@
     { id: 'film-strip', name: 'Film Strip', cat: 'retro', darkText: false, slotRadius: 4 },
     { id: 'polaroid', name: 'Polaroid', cat: 'classic', darkText: true, slotRadius: 2 },
     { id: 'neon-glow', name: 'Neon Glow', cat: 'neon', darkText: false, slotRadius: 14 },
-    // 14 Cute & Lovely Custom Illustrated Frames (156 total!)
+    // 72 Core Bespoke Custom Illustrated Frames + 24 Brand-New Artisan Frames (96 total!)
     { id: 'strawberry-shortcake', name: 'Berry Cake', cat: 'cute', darkText: true, slotRadius: 20 },
     { id: 'boba-cafe', name: 'Boba Shop', cat: 'cute', darkText: true, slotRadius: 16 },
     { id: 'teddy-picnic', name: 'Teddy Bear', cat: 'cute', darkText: true, slotRadius: 18 },
@@ -159,108 +159,35 @@
     { id: 'botanical-sage', name: 'Botanical Sage', cat: 'classic', darkText: true, slotRadius: 12 },
     { id: 'holographic', name: 'Holo Foil', cat: 'neon', darkText: true, slotRadius: 16 },
     { id: 'gingham-picnic', name: 'Gingham Picnic', cat: 'cute', darkText: true, slotRadius: 12 },
-    { id: 'cloud-nine', name: 'Cloud Nine', cat: 'cute', darkText: true, slotRadius: 22 }
+    { id: 'cloud-nine', name: 'Cloud Nine', cat: 'cute', darkText: true, slotRadius: 22 },
+    // 24 Brand-New Ultra-Unique Bespoke Frames (96 Total, Zero Simple Templates)
+    { id: 'matcha-strawberry', name: 'Matcha Berry', cat: 'cute', darkText: true, slotRadius: 18 },
+    { id: 'sleepy-cloud-lamb', name: 'Cloud Lamb', cat: 'cute', darkText: true, slotRadius: 22 },
+    { id: 'butterfly-meadow', name: 'Flutter Meadow', cat: 'cute', darkText: true, slotRadius: 18 },
+    { id: 'peach-milk-carton', name: 'Peach Milk', cat: 'cute', darkText: true, slotRadius: 16 },
+    { id: 'cinnamon-roll', name: 'Sugar Swirl', cat: 'cute', darkText: true, slotRadius: 20 },
+    { id: 'starry-carousel', name: 'Sky Carousel', cat: 'cute', darkText: false, slotRadius: 16 },
+    { id: 'vhs-camcorder', name: "VHS '94", cat: 'retro', darkText: false, slotRadius: 2 },
+    { id: 'polaroid-collage-kraft', name: 'Kraft Scrapbook', cat: 'retro', darkText: true, slotRadius: 2 },
+    { id: 'diner-milkshake', name: '50s Diner', cat: 'retro', darkText: true, slotRadius: 14 },
+    { id: 'crt-tv-retro', name: 'CRT Channel', cat: 'retro', darkText: false, slotRadius: 22 },
+    { id: 'groovy-lava-lamp', name: 'Groovy 70s', cat: 'retro', darkText: true, slotRadius: 22 },
+    { id: 'hologram-glitch', name: 'Glitch Prism', cat: 'neon', darkText: false, slotRadius: 4 },
+    { id: 'synth-sunset-palm', name: 'Miami Vapor', cat: 'neon', darkText: false, slotRadius: 10 },
+    { id: 'laser-grid-prism', name: 'Laser Prism', cat: 'neon', darkText: false, slotRadius: 12 },
+    { id: 'cyber-cassette-neon', name: 'Synth Tape', cat: 'neon', darkText: false, slotRadius: 8 },
+    { id: 'bioluminescent', name: 'Deep Reef', cat: 'neon', darkText: false, slotRadius: 20 },
+    { id: 'masquerade-gold', name: 'Velvet Ball', cat: 'party', darkText: false, slotRadius: 14 },
+    { id: 'firework-festival', name: 'Skyburst', cat: 'party', darkText: false, slotRadius: 12 },
+    { id: 'disco-mirror-77', name: 'Studio 77', cat: 'party', darkText: false, slotRadius: 10 },
+    { id: 'birthday-candles', name: 'Make a Wish', cat: 'party', darkText: true, slotRadius: 16 },
+    { id: 'stained-oak-gallery', name: 'Museum Oak', cat: 'classic', darkText: false, slotRadius: 2 },
+    { id: 'blueprint-architect', name: 'Blueprint', cat: 'classic', darkText: false, slotRadius: 0 },
+    { id: 'watercolor-wash', name: 'Aquarelle', cat: 'classic', darkText: true, slotRadius: 14 },
+    { id: 'japanese-washi-gold', name: 'Washi Leaf', cat: 'classic', darkText: true, slotRadius: 6 }
   ];
 
-  // 84 curated themed frames (total = 120 distinct frames)
-  const THEMED_FRAME_SPECS = [
-    // Classic & Minimal (16)
-    { id: 'ivory-linen', name: 'Ivory Linen', cat: 'classic', bg: ['#FDFBF7', '#F5EFE6'], pat: 'constellation', bdr: 'double', motif: 'deco', acc: ['#C7B8A1', '#8C7A65'], darkText: true, slotRadius: 4 },
-    { id: 'soft-blush', name: 'Soft Blush', cat: 'classic', bg: ['#FFF0F4', '#FFE1EA'], pat: 'drip', bdr: 'lace', motif: 'sparkles', acc: ['#FF4F8B', '#F7B8CC'], darkText: true, slotRadius: 14 },
-    { id: 'espresso-dark', name: 'Espresso', cat: 'classic', bg: ['#261C18', '#1A120F'], pat: 'rays', bdr: 'gold', motif: 'deco', acc: ['#D4AF6A', '#8D6E63'], darkText: false, slotRadius: 4 },
-    { id: 'charcoal-matte', name: 'Charcoal', cat: 'classic', bg: ['#2B2D35', '#1E2026'], pat: 'grid', bdr: 'cyber-edge', motif: 'none', acc: ['#8B93A8', '#E0E4EE'], darkText: false, slotRadius: 2 },
-    { id: 'warm-sand', name: 'Warm Sand', cat: 'classic', bg: ['#F7EFE2', '#EADBC6'], pat: 'terrazzo', bdr: 'double', motif: 'leaves', acc: ['#C68B59', '#7D5A50'], darkText: true, slotRadius: 10 },
-    { id: 'mist-blue', name: 'Mist Blue', cat: 'classic', bg: ['#EEF5FB', '#DCE9F5'], pat: 'waves', bdr: 'lace', motif: 'clouds', acc: ['#6C91B8', '#3B5D80'], darkText: true, slotRadius: 8 },
-    { id: 'lavender-mist', name: 'Lavender Mist', cat: 'classic', bg: ['#F5F0FF', '#E8DEFF'], pat: 'constellation', bdr: 'lace', motif: 'sparkles', acc: ['#7B5CFF', '#B8A4FF'], darkText: true, slotRadius: 16 },
-    { id: 'mint-cream', name: 'Mint Cream', cat: 'classic', bg: ['#EEFCF7', '#D7F7EC'], pat: 'drip', bdr: 'double', motif: 'bubbles', acc: ['#2ED9C3', '#159888'], darkText: true, slotRadius: 14 },
-    { id: 'peach-fuzz', name: 'Peach Fuzz', cat: 'classic', bg: ['#FFF2EB', '#FFE0D1'], pat: 'rays', bdr: 'lace', motif: 'blossoms', acc: ['#FF9671', '#E06C47'], darkText: true, slotRadius: 14 },
-    { id: 'gallery-frame', name: 'Art Gallery', cat: 'classic', bg: ['#FFFFFF', '#F7F7F9'], pat: 'bevel', bdr: 'check-edge', motif: 'deco', acc: ['#24123A', '#D0D0DA'], darkText: true, slotRadius: 0 },
-    { id: 'editorial-serif', name: 'Editorial', cat: 'classic', bg: ['#FAF9F5', '#F0EEE6'], pat: 'stripes', bdr: 'double', motif: 'deco', acc: ['#1F1E1C', '#9E9B92'], darkText: true, slotRadius: 0 },
-    { id: 'polaroid-noir', name: 'Noir Instant', cat: 'classic', bg: ['#19191D', '#101014'], pat: 'constellation', bdr: 'chrome', motif: 'sparkles', acc: ['#E6E6EE', '#555562'], darkText: false, slotRadius: 2 },
-    { id: 'vintage-kraft', name: 'Kraft Paper', cat: 'classic', bg: ['#D9BC97', '#C9A87E'], pat: 'terrazzo', bdr: 'dashed', motif: 'leaves', acc: ['#5C4228', '#FFF7F2'], darkText: true, slotRadius: 6 },
-    { id: 'silver-lining', name: 'Silver Lining', cat: 'classic', bg: ['#F2F4F8', '#DFE4EE'], pat: 'rays', bdr: 'chrome', motif: 'sparkles', acc: ['#7C879E', '#FFFFFF'], darkText: true, slotRadius: 10 },
-    { id: 'terracotta', name: 'Terracotta', cat: 'classic', bg: ['#F7E6DF', '#EDD1C6'], pat: 'waves', bdr: 'double', motif: 'leaves', acc: ['#C45B3E', '#8F3922'], darkText: true, slotRadius: 12 },
-    { id: 'oat-milk', name: 'Oat Milk', cat: 'classic', bg: ['#F9F5EB', '#EFE7D6'], pat: 'drip', bdr: 'dashed', motif: 'hearts', acc: ['#A68A64', '#FF9671'], darkText: true, slotRadius: 16 },
-
-    // Neon & Cyber (17)
-    { id: 'cyber-purple', name: 'Cyber Purple', cat: 'neon', bg: ['#1A0938', '#2E1163'], pat: 'grid', bdr: 'cyber-edge', motif: 'lightning', acc: ['#B975FF', '#2ED9C3'], darkText: false, slotRadius: 12 },
-    { id: 'laser-lime', name: 'Laser Lime', cat: 'neon', bg: ['#0B1712', '#132A1F'], pat: 'rays', bdr: 'cyber-edge', motif: 'lightning', acc: ['#7CFF6B', '#2ED9C3'], darkText: false, slotRadius: 10 },
-    { id: 'vaporwave', name: 'Vaporwave', cat: 'neon', bg: ['#FF71CE', '#01CDFE'], pat: 'grid', bdr: 'prism', motif: 'stars', acc: ['#05FFA1', '#B967FF'], darkText: false, slotRadius: 14 },
-    { id: 'synthwave-sun', name: 'Synthwave', cat: 'neon', bg: ['#230B3B', '#6A1456'], pat: 'rays', bdr: 'neon', motif: 'stars', acc: ['#FF4F8B', '#FFD23F'], darkText: false, slotRadius: 12 },
-    { id: 'electric-blue', name: 'Electric Blue', cat: 'neon', bg: ['#071330', '#0D2359'], pat: 'constellation', bdr: 'cyber-edge', motif: 'lightning', acc: ['#33C3FF', '#FFD23F'], darkText: false, slotRadius: 12 },
-    { id: 'plasma-pink', name: 'Plasma Pink', cat: 'neon', bg: ['#2B0820', '#4A0C36'], pat: 'drip', bdr: 'neon', motif: 'hearts', acc: ['#FF4F8B', '#FF9671'], darkText: false, slotRadius: 16 },
-    { id: 'matrix-grid', name: 'Matrix Grid', cat: 'neon', bg: ['#05140A', '#0A2412'], pat: 'pixel', bdr: 'cyber-edge', motif: 'none', acc: ['#00FF88', '#00CC6A'], darkText: false, slotRadius: 4 },
-    { id: 'arcade-amber', name: 'Arcade Amber', cat: 'neon', bg: ['#1F1206', '#331D08'], pat: 'pixel', bdr: 'check-edge', motif: 'stars', acc: ['#FFB830', '#FF4F8B'], darkText: false, slotRadius: 2 },
-    { id: 'cyber-cyan', name: 'Cyber Cyan', cat: 'neon', bg: ['#072026', '#0D3842'], pat: 'grid', bdr: 'cyber-edge', motif: 'sparkles', acc: ['#2ED9C3', '#7B5CFF'], darkText: false, slotRadius: 12 },
-    { id: 'ultraviolet', name: 'Ultraviolet', cat: 'neon', bg: ['#180638', '#390C7A'], pat: 'constellation', bdr: 'neon', motif: 'moons', acc: ['#D65DB1', '#FFD23F'], darkText: false, slotRadius: 14 },
-    { id: 'midnight-chrome', name: 'Dark Chrome', cat: 'neon', bg: ['#181B24', '#2C3242'], pat: 'diagonal', bdr: 'chrome', motif: 'deco', acc: ['#E4EBFF', '#7B5CFF'], darkText: false, slotRadius: 14 },
-    { id: 'glitch-pop', name: 'Glitch Pop', cat: 'neon', bg: ['#120822', '#1C0D36'], pat: 'pixel', bdr: 'prism', motif: 'lightning', acc: ['#FF4F8B', '#2ED9C3'], darkText: false, slotRadius: 4 },
-    { id: 'laser-tag', name: 'Laser Tag', cat: 'neon', bg: ['#0A0A14', '#16162A'], pat: 'rays', bdr: 'cyber-edge', motif: 'stars', acc: ['#FF3366', '#33FFCC'], darkText: false, slotRadius: 10 },
-    { id: 'hyper-aqua', name: 'Hyper Aqua', cat: 'neon', bg: ['#09262B', '#11454E'], pat: 'waves', bdr: 'neon', motif: 'bubbles', acc: ['#2ED9C3', '#FFD23F'], darkText: false, slotRadius: 16 },
-    { id: 'neon-peach', name: 'Neon Peach', cat: 'neon', bg: ['#2A1116', '#471B22'], pat: 'drip', bdr: 'neon', motif: 'sparkles', acc: ['#FF9671', '#FFD23F'], darkText: false, slotRadius: 14 },
-    { id: 'rave-strobe', name: 'Rave Strobe', cat: 'neon', bg: ['#140C24', '#231442'], pat: 'confetti', bdr: 'prism', motif: 'music', acc: ['#FF4F8B', '#2ED9C3'], darkText: false, slotRadius: 12 },
-    { id: 'holo-dark', name: 'Prism Night', cat: 'neon', bg: ['#19142B', '#2A2247'], pat: 'constellation', bdr: 'prism', motif: 'stars', acc: ['#FF8CD4', '#6BF2E1'], darkText: false, slotRadius: 16 },
-
-    // Cute & Floral (18)
-    { id: 'cherry-blossom', name: 'Sakura', cat: 'cute', bg: ['#FFF0F6', '#FFD9E8'], pat: 'dots', bdr: 'lace', motif: 'blossoms', acc: ['#FF6B9D', '#FFB3C9'], darkText: true, slotRadius: 18 },
-    { id: 'lavender-field', name: 'Lavender', cat: 'cute', bg: ['#F3EBFF', '#E2D1FF'], pat: 'constellation', bdr: 'lace', motif: 'blossoms', acc: ['#7B5CFF', '#B69CFF'], darkText: true, slotRadius: 18 },
-    { id: 'strawberry-milk', name: 'Berry Milk', cat: 'cute', bg: ['#FFE8F0', '#FFD2E2'], pat: 'drip', bdr: 'lace', motif: 'cherries', acc: ['#FF4F8B', '#2ED9C3'], darkText: true, slotRadius: 18 },
-    { id: 'daisy-meadow', name: 'Daisy Meadow', cat: 'cute', bg: ['#F2FBE8', '#E2F5CC'], pat: 'gingham', bdr: 'lace', motif: 'blossoms', acc: ['#75A463', '#FFD23F'], darkText: true, slotRadius: 16 },
-    { id: 'butterfly-dream', name: 'Butterfly', cat: 'cute', bg: ['#F8EEFF', '#E4F7FF'], pat: 'sparkles', bdr: 'prism', motif: 'butterflies', acc: ['#7B5CFF', '#FF4F8B'], darkText: true, slotRadius: 18 },
-    { id: 'peach-blossom', name: 'Peach Bloom', cat: 'cute', bg: ['#FFF1E8', '#FFDCCB'], pat: 'waves', bdr: 'lace', motif: 'blossoms', acc: ['#FF9671', '#FF4F8B'], darkText: true, slotRadius: 18 },
-    { id: 'rose-quartz', name: 'Rose Quartz', cat: 'cute', bg: ['#FCE9F1', '#F7D2E2'], pat: 'marble', bdr: 'gold', motif: 'hearts', acc: ['#E87A9F', '#D4AF6A'], darkText: true, slotRadius: 14 },
-    { id: 'bunny-pastel', name: 'Pastel Bunny', cat: 'cute', bg: ['#FFF5F9', '#EAE2FF'], pat: 'hearts', bdr: 'lace', motif: 'bows', acc: ['#FF4F8B', '#7B5CFF'], darkText: true, slotRadius: 20 },
-    { id: 'kawaii-bow', name: 'Ribbon Bow', cat: 'cute', bg: ['#FFF0F5', '#FFE3EE'], pat: 'stripes', bdr: 'lace', motif: 'bows', acc: ['#FF4F8B', '#FF9671'], darkText: true, slotRadius: 18 },
-    { id: 'cotton-candy', name: 'Cotton Candy', cat: 'cute', bg: ['#FFD9EE', '#D4F5FF'], pat: 'drip', bdr: 'prism', motif: 'clouds', acc: ['#FF4F8B', '#2ED9C3'], darkText: true, slotRadius: 20 },
-    { id: 'lemon-drop', name: 'Lemon Drop', cat: 'cute', bg: ['#FFFBE0', '#FFF2A6'], pat: 'gingham', bdr: 'lace', motif: 'blossoms', acc: ['#FFB703', '#2ED9C3'], darkText: true, slotRadius: 16 },
-    { id: 'honeybee', name: 'Honeybee', cat: 'cute', bg: ['#FFF7D6', '#FFEAA1'], pat: 'drip', bdr: 'dashed', motif: 'hearts', acc: ['#FFB703', '#24123A'], darkText: true, slotRadius: 16 },
-    { id: 'matcha-latte', name: 'Matcha Cream', cat: 'cute', bg: ['#EFF7EA', '#DCECD2'], pat: 'drip', bdr: 'double', motif: 'leaves', acc: ['#75A463', '#FFF7F2'], darkText: true, slotRadius: 14 },
-    { id: 'blueberry-sky', name: 'Blueberry', cat: 'cute', bg: ['#EAF3FF', '#D4E6FF'], pat: 'constellation', bdr: 'lace', motif: 'clouds', acc: ['#5B7BFF', '#FFD23F'], darkText: true, slotRadius: 18 },
-    { id: 'tulip-patch', name: 'Tulip Patch', cat: 'cute', bg: ['#FFF3F0', '#E8F8EE'], pat: 'stripes', bdr: 'lace', motif: 'blossoms', acc: ['#FF4F8B', '#2ED9C3'], darkText: true, slotRadius: 16 },
-    { id: 'fairy-dust', name: 'Fairy Dust', cat: 'cute', bg: ['#F7EBFF', '#FFE6F4'], pat: 'constellation', bdr: 'prism', motif: 'sparkles', acc: ['#7B5CFF', '#FFD23F'], darkText: true, slotRadius: 20 },
-    { id: 'dreamy-swan', name: 'Dreamy Swan', cat: 'cute', bg: ['#F5FAFF', '#FFEFF7'], pat: 'stars', bdr: 'gold', motif: 'crown', acc: ['#7B5CFF', '#FFD23F'], darkText: true, slotRadius: 18 },
-    { id: 'sweet-macaron', name: 'Macaron', cat: 'cute', bg: ['#FFE8F2', '#E5FFF7'], pat: 'drip', bdr: 'lace', motif: 'bows', acc: ['#FF4F8B', '#2ED9C3'], darkText: true, slotRadius: 20 },
-
-    // Retro & Pop (17)
-    { id: 'groovy-70s', name: 'Groovy 70s', cat: 'retro', bg: ['#FFF1D6', '#FFE2B8'], pat: 'rays', bdr: 'ink', motif: 'blossoms', acc: ['#FF6B35', '#7B5CFF'], darkText: true, slotRadius: 18 },
-    { id: 'pop-art-cyan', name: 'Pop Art Cyan', cat: 'retro', bg: ['#2ED9C3', '#1BC2AC'], pat: 'halftone', bdr: 'check-edge', motif: 'stars', acc: ['#FFD23F', '#FF4F8B'], darkText: true, slotRadius: 6 },
-    { id: 'comic-red', name: 'Hero Comic', cat: 'retro', bg: ['#FF4F8B', '#E83673'], pat: 'rays', bdr: 'ink', motif: 'lightning', acc: ['#FFD23F', '#24123A'], darkText: false, slotRadius: 6 },
-    { id: 'cassette-tape', name: 'Mixtape 90s', cat: 'retro', bg: ['#24123A', '#351B54'], pat: 'stripes', bdr: 'check-edge', motif: 'music', acc: ['#FF9671', '#2ED9C3'], darkText: false, slotRadius: 8 },
-    { id: 'vinyl-record', name: 'Vinyl Club', cat: 'retro', bg: ['#1B1921', '#2B2736'], pat: 'rays', bdr: 'double', motif: 'music', acc: ['#FF4F8B', '#FFD23F'], darkText: false, slotRadius: 10 },
-    { id: 'diner-mint', name: 'Retro Diner', cat: 'retro', bg: ['#D7FAF2', '#BFF5E8'], pat: 'check', bdr: 'check-edge', motif: 'cherries', acc: ['#FF4F8B', '#24123A'], darkText: true, slotRadius: 12 },
-    { id: 'roller-rink', name: 'Roller Rink', cat: 'retro', bg: ['#FFE4F2', '#FFF4C4'], pat: 'diagonal', bdr: 'prism', motif: 'stars', acc: ['#7B5CFF', '#FF4F8B'], darkText: true, slotRadius: 14 },
-    { id: 'rainbow-stripe', name: '80s Rainbow', cat: 'retro', bg: ['#FFF7F2', '#FFEFEF'], pat: 'rays', bdr: 'prism', motif: 'stars', acc: ['#FF4F8B', '#2ED9C3'], darkText: true, slotRadius: 12 },
-    { id: 'zebra-pop', name: 'Zebra Pop', cat: 'retro', bg: ['#FFFFFF', '#F3F3F8'], pat: 'diagonal', bdr: 'check-edge', motif: 'hearts', acc: ['#24123A', '#FF4F8B'], darkText: true, slotRadius: 8 },
-    { id: 'terrazzo-cream', name: 'Terrazzo', cat: 'retro', bg: ['#FBF6EE', '#F4EBDD'], pat: 'terrazzo', bdr: 'double', motif: 'deco', acc: ['#FF4F8B', '#2ED9C3'], darkText: true, slotRadius: 12 },
-    { id: 'terrazzo-plum', name: 'Plum Terrazzo', cat: 'retro', bg: ['#2A1645', '#1E0E33'], pat: 'terrazzo', bdr: 'gold', motif: 'deco', acc: ['#FFD23F', '#2ED9C3'], darkText: false, slotRadius: 12 },
-    { id: 'memphis-90s', name: 'Memphis 90s', cat: 'retro', bg: ['#FFF6D9', '#E8FBF8'], pat: 'confetti', bdr: 'check-edge', motif: 'lightning', acc: ['#7B5CFF', '#FF4F8B'], darkText: true, slotRadius: 8 },
-    { id: 'blueprint-draft', name: 'Blueprint', cat: 'retro', bg: ['#123A7A', '#0D2B5C'], pat: 'grid', bdr: 'cyber-edge', motif: 'none', acc: ['#FFFFFF', '#87BFFF'], darkText: false, slotRadius: 2 },
-    { id: 'graph-paper', name: 'Notebook', cat: 'retro', bg: ['#FFFFFF', '#F7FAFF'], pat: 'grid', bdr: 'ink', motif: 'stars', acc: ['#7B5CFF', '#FF4F8B'], darkText: true, slotRadius: 6 },
-    { id: 'postage-airmail', name: 'Airmail Stamp', cat: 'retro', bg: ['#FCF8F0', '#F5EFE4'], pat: 'stamp', bdr: 'dashed', motif: 'hearts', acc: ['#FF4F8B', '#3B6FD8'], darkText: true, slotRadius: 4 },
-    { id: 'cinema-marquee', name: 'Cinema', cat: 'retro', bg: ['#2B0A16', '#451123'], pat: 'rays', bdr: 'gold', motif: 'stars', acc: ['#FFD23F', '#FFF7F2'], darkText: false, slotRadius: 6 },
-    { id: 'kodak-gold', name: 'Warm Film', cat: 'retro', bg: ['#FFD23F', '#FFB627'], pat: 'film', bdr: 'ink', motif: 'none', acc: ['#24123A', '#FF4F8B'], darkText: true, slotRadius: 4 },
-
-    // Party & Luxe (16)
-    { id: 'champagne-toast', name: 'Champagne', cat: 'party', bg: ['#FDF6EA', '#F5E7CE'], pat: 'constellation', bdr: 'gold', motif: 'deco', acc: ['#D4AF6A', '#FFD23F'], darkText: true, slotRadius: 10 },
-    { id: 'rose-gold', name: 'Rose Gold', cat: 'party', bg: ['#FCEEEB', '#F5D5CE'], pat: 'sparkles', bdr: 'gold', motif: 'deco', acc: ['#C97D6E', '#E8B4A8'], darkText: true, slotRadius: 12 },
-    { id: 'emerald-gala', name: 'Emerald Gala', cat: 'party', bg: ['#0D3326', '#154D3A'], pat: 'rays', bdr: 'gold', motif: 'deco', acc: ['#D4AF6A', '#2ED9C3'], darkText: false, slotRadius: 8 },
-    { id: 'ruby-velvet', name: 'Ruby Velvet', cat: 'party', bg: ['#4A0B24', '#6E1236'], pat: 'hearts', bdr: 'gold', motif: 'crown', acc: ['#FFD23F', '#FF4F8B'], darkText: false, slotRadius: 10 },
-    { id: 'sapphire-night', name: 'Sapphire Gala', cat: 'party', bg: ['#0D1942', '#172C6E'], pat: 'constellation', bdr: 'gold', motif: 'moons', acc: ['#FFD23F', '#8AB4FF'], darkText: false, slotRadius: 10 },
-    { id: 'graduation-gold', name: 'Class Gold', cat: 'party', bg: ['#1B1829', '#2A2540'], pat: 'confetti', bdr: 'gold', motif: 'deco', acc: ['#FFD23F', '#FFFFFF'], darkText: false, slotRadius: 8 },
-    { id: 'confetti-blast', name: 'Confetti Pop', cat: 'party', bg: ['#FFF7F2', '#FFE8F2'], pat: 'confetti', bdr: 'prism', motif: 'balloons', acc: ['#FF4F8B', '#2ED9C3'], darkText: true, slotRadius: 16 },
-    { id: 'sparkler-eve', name: 'New Year Eve', cat: 'party', bg: ['#120E24', '#1F183D'], pat: 'rays', bdr: 'gold', motif: 'sparkles', acc: ['#FFD23F', '#FF4F8B'], darkText: false, slotRadius: 12 },
-    { id: 'summer-citrus', name: 'Summer Citrus', cat: 'party', bg: ['#FFF6D6', '#FFE1B5'], pat: 'drip', bdr: 'lace', motif: 'bubbles', acc: ['#FF9671', '#FFD23F'], darkText: true, slotRadius: 18 },
-    { id: 'tropical-palm', name: 'Tropical', cat: 'party', bg: ['#E6FFF7', '#FFF3D6'], pat: 'waves', bdr: 'double', motif: 'leaves', acc: ['#2ED9C3', '#FF4F8B'], darkText: true, slotRadius: 16 },
-    { id: 'sunset-sorbet', name: 'Sorbet', cat: 'party', bg: ['#FFE0E9', '#FFE8C8'], pat: 'drip', bdr: 'prism', motif: 'sparkles', acc: ['#FF4F8B', '#FF9671'], darkText: true, slotRadius: 18 },
-    { id: 'winter-frost', name: 'Winter Frost', cat: 'party', bg: ['#EAF7FF', '#D6ECFA'], pat: 'constellation', bdr: 'lace', motif: 'stars', acc: ['#5BA4E6', '#FFFFFF'], darkText: true, slotRadius: 14 },
-    { id: 'autumn-maple', name: 'Autumn Glow', cat: 'party', bg: ['#FBF0E4', '#F5DEC4'], pat: 'tartan', bdr: 'double', motif: 'leaves', acc: ['#D46A34', '#A84420'], darkText: true, slotRadius: 10 },
-    { id: 'midnight-fireworks', name: 'Fireworks', cat: 'party', bg: ['#100B26', '#1C1442'], pat: 'rays', bdr: 'neon', motif: 'sparkles', acc: ['#FFD23F', '#FF4F8B'], darkText: false, slotRadius: 14 },
-    { id: 'royal-crown', name: 'Royal Crown', cat: 'party', bg: ['#2D134D', '#441C73'], pat: 'dots', bdr: 'gold', motif: 'crown', acc: ['#FFD23F', '#FF4F8B'], darkText: false, slotRadius: 12 },
-    { id: 'rainbow-pride', name: 'Prism Party', cat: 'party', bg: ['#FFF7F2', '#F2ECFF'], pat: 'stripes', bdr: 'prism', motif: 'hearts', acc: ['#FF4F8B', '#7B5CFF'], darkText: true, slotRadius: 16 }
-  ];
-
-  const FRAMES = [...BESPOKE_FRAMES, ...THEMED_FRAME_SPECS];
-  const FRAME_SPEC_MAP = new Map(THEMED_FRAME_SPECS.map(s => [s.id, s]));
+  const FRAMES = [...BESPOKE_FRAMES];
 
   const FILTERS = [
     { id: 'original', name: 'Original', swatch: 'linear-gradient(135deg, #FF4F8B, #2ED9C3)' },
@@ -1225,424 +1152,8 @@
   }
 
   /* =========================================================================
-     8. 108 DISTINCT FRAMES (24 BESPOKE + 84 THEMED DESIGNS, MARGIN-SAFE)
+     8. 96 BESPOKE CUSTOM FRAMES (ALL MARGIN-SAFE, ZERO SIMPLE TEMPLATES)
      ========================================================================= */
-
-  function drawThemedFrameBg(ctx, spec, layout) {
-    const { w, h } = layout;
-    const [c1, c2] = spec.bg;
-    const [a1, a2] = spec.acc;
-    const g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, c1);
-    g.addColorStop(1, c2);
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
-
-    // Pattern layer (bold, crisp, high-visibility across thumbnails & prints)
-    ctx.save();
-    if (spec.pat === 'dots') {
-      ctx.fillStyle = a1;
-      ctx.globalAlpha = 0.45;
-      for (let y = 24; y < h; y += 56) {
-        for (let x = 24; x < w; x += 56) {
-          ctx.beginPath();
-          ctx.arc(x + ((y / 56) % 2) * 28, y, 10, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-    } else if (spec.pat === 'halftone') {
-      ctx.fillStyle = a2;
-      ctx.globalAlpha = 0.42;
-      for (let y = 16; y < h; y += 32) {
-        for (let x = 16; x < w; x += 32) {
-          ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
-        }
-      }
-    } else if (spec.pat === 'stripes') {
-      ctx.globalAlpha = 0.72;
-      for (let i = 0; i < 4; i++) {
-        ctx.fillStyle = i % 2 === 0 ? a1 : a2;
-        ctx.fillRect(0, i * 18, w, 13);
-        ctx.fillRect(0, h - (i + 1) * 18, w, 13);
-      }
-    } else if (spec.pat === 'diagonal') {
-      ctx.strokeStyle = a1;
-      ctx.globalAlpha = 0.34;
-      ctx.lineWidth = 22;
-      for (let d = -h; d < w + h; d += 72) {
-        ctx.beginPath(); ctx.moveTo(d, 0); ctx.lineTo(d + h * 0.45, h); ctx.stroke();
-      }
-    } else if (spec.pat === 'check' || spec.pat === 'gingham') {
-      const sq = 44;
-      ctx.fillStyle = a1;
-      ctx.globalAlpha = spec.pat === 'gingham' ? 0.32 : 0.48;
-      for (let y = 0; y < h; y += sq) {
-        for (let x = 0; x < w; x += sq) {
-          if (((x / sq) + (y / sq)) % 2 === 0) ctx.fillRect(x, y, sq, sq);
-        }
-      }
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = c1;
-      roundRectPath(ctx, 48, 48, w - 96, h - 96, 22);
-      ctx.fill();
-    } else if (spec.pat === 'grid') {
-      ctx.strokeStyle = a1;
-      ctx.globalAlpha = 0.35;
-      ctx.lineWidth = 2.5;
-      for (let x = 36; x < w; x += 48) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-      }
-      for (let y = 36; y < h; y += 48) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
-    } else if (spec.pat === 'tartan') {
-      ctx.fillStyle = a1;
-      ctx.globalAlpha = 0.3;
-      for (let x = 0; x < w; x += 84) ctx.fillRect(x, 0, 24, h);
-      for (let y = 0; y < h; y += 84) ctx.fillRect(0, y, w, 24);
-      ctx.fillStyle = a2;
-      ctx.globalAlpha = 0.4;
-      for (let x = 42; x < w; x += 84) ctx.fillRect(x, 0, 9, h);
-      for (let y = 42; y < h; y += 84) ctx.fillRect(0, y, w, 9);
-    } else if (spec.pat === 'confetti' || spec.pat === 'terrazzo') {
-      for (let i = 0; i < 64; i++) {
-        ctx.fillStyle = i % 2 === 0 ? a1 : a2;
-        ctx.globalAlpha = 0.65;
-        const px = ((i * 211) % (w - 40)) + 20;
-        const py = ((i * 337) % (h - 40)) + 20;
-        ctx.save();
-        ctx.translate(px, py);
-        ctx.rotate(i * 0.7);
-        if (spec.pat === 'terrazzo') {
-          ctx.beginPath(); ctx.moveTo(-14, -8); ctx.lineTo(16, -12); ctx.lineTo(8, 14); ctx.closePath(); ctx.fill();
-        } else {
-          ctx.fillRect(-10, -5, 20, 10);
-        }
-        ctx.restore();
-      }
-    } else if (spec.pat === 'stars' || spec.pat === 'sparkles') {
-      for (let i = 0; i < 42; i++) {
-        ctx.fillStyle = i % 2 === 0 ? a1 : a2;
-        ctx.globalAlpha = 0.72;
-        const sx = ((i * 197) % (w - 50)) + 25;
-        const sy = ((i * 283) % (h - 50)) + 25;
-        drawFourPointStar(ctx, sx, sy, 14 + (i % 3) * 5, 4.5);
-        ctx.fill();
-      }
-    } else if (spec.pat === 'hearts') {
-      ctx.globalAlpha = 0.55;
-      for (let i = 0; i < 38; i++) {
-        ctx.fillStyle = i % 2 === 0 ? a1 : a2;
-        drawHeartShape(ctx, ((i * 223) % (w - 60)) + 30, ((i * 311) % (h - 60)) + 30, 32);
-        ctx.fill();
-      }
-    } else if (spec.pat === 'waves') {
-      ctx.fillStyle = a1;
-      ctx.globalAlpha = 0.62;
-      ctx.beginPath();
-      ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, 58);
-      for (let x = w; x >= 0; x -= 90) ctx.quadraticCurveTo(x - 45, 84, x - 90, 58);
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = a2;
-      ctx.beginPath();
-      ctx.moveTo(0, h); ctx.lineTo(w, h); ctx.lineTo(w, h - 58);
-      for (let x = w; x >= 0; x -= 90) ctx.quadraticCurveTo(x - 45, h - 84, x - 90, h - 58);
-      ctx.closePath(); ctx.fill();
-    } else if (spec.pat === 'marble') {
-      ctx.strokeStyle = a1;
-      ctx.globalAlpha = 0.4;
-      ctx.lineWidth = 6;
-      for (let i = 0; i < 6; i++) {
-        ctx.beginPath();
-        ctx.moveTo(0, (h / 6) * i);
-        ctx.bezierCurveTo(w * 0.3, (h / 6) * i + 65, w * 0.7, (h / 6) * i - 65, w, (h / 6) * i + 25);
-        ctx.stroke();
-      }
-    } else if (spec.pat === 'pixel') {
-      const p = 18;
-      for (let x = 18; x < w - 18; x += p * 2) {
-        ctx.fillStyle = (x / (p * 2)) % 2 === 0 ? a1 : a2;
-        ctx.fillRect(x, 12, p, p);
-        ctx.fillRect(x, h - 12 - p, p, p);
-      }
-    } else if (spec.pat === 'film') {
-      ctx.fillStyle = '#18181D';
-      for (let y = 30; y < h - 30; y += 84) {
-        roundRectPath(ctx, 24, y, 30, 40, 6); ctx.fill();
-        roundRectPath(ctx, w - 54, y, 30, 40, 6); ctx.fill();
-      }
-    } else if (spec.pat === 'stamp') {
-      ctx.fillStyle = a1;
-      for (let x = 24; x < w; x += 64) {
-        ctx.fillRect(x, 10, 28, 12);
-        ctx.fillRect(x, h - 22, 28, 12);
-      }
-      ctx.fillStyle = a2;
-      for (let x = 56; x < w; x += 64) {
-        ctx.fillRect(x, 10, 28, 12);
-        ctx.fillRect(x, h - 22, 28, 12);
-      }
-    } else if (spec.pat === 'drip') {
-      // Glossy icing / paint drips along top edge
-      ctx.fillStyle = a1;
-      ctx.globalAlpha = 0.85;
-      ctx.beginPath();
-      ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, 34);
-      for (let x = w; x >= 0; x -= 60) {
-        const drop = 44 + ((x * 7) % 36);
-        ctx.quadraticCurveTo(x - 15, drop, x - 30, 34);
-        ctx.quadraticCurveTo(x - 45, 22, x - 60, 34);
-      }
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = a2;
-      ctx.globalAlpha = 0.65;
-      ctx.fillRect(0, h - 24, w, 24);
-    } else if (spec.pat === 'rays') {
-      // Bold radial sunburst wedges extending into outer borders
-      const cx = w / 2, cy = h / 2;
-      const maxR = Math.hypot(w, h);
-      const count = 20;
-      ctx.globalAlpha = 0.24;
-      for (let i = 0; i < count; i += 2) {
-        ctx.fillStyle = i % 4 === 0 ? a1 : a2;
-        const ang1 = (i * Math.PI * 2) / count;
-        const ang2 = ((i + 1) * Math.PI * 2) / count;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(cx + Math.cos(ang1) * maxR, cy + Math.sin(ang1) * maxR);
-        ctx.lineTo(cx + Math.cos(ang2) * maxR, cy + Math.sin(ang2) * maxR);
-        ctx.closePath();
-        ctx.fill();
-      }
-    } else if (spec.pat === 'constellation') {
-      const pts = [];
-      for (let i = 0; i < 18; i++) {
-        pts.push([((i * 199) % (w - 80)) + 40, ((i * 293) % (h - 80)) + 40]);
-      }
-      ctx.strokeStyle = a1;
-      ctx.globalAlpha = 0.35;
-      ctx.lineWidth = 2;
-      ctx.setLineDash([6, 6]);
-      for (let i = 0; i < pts.length - 1; i++) {
-        ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[i + 1][0], pts[i + 1][1]); ctx.stroke();
-      }
-      ctx.setLineDash([]);
-      ctx.globalAlpha = 0.8;
-      pts.forEach(([px, py], i) => {
-        ctx.fillStyle = i % 2 === 0 ? a1 : a2;
-        drawFourPointStar(ctx, px, py, 11, 3.5);
-        ctx.fill();
-      });
-    } else if (spec.pat === 'bevel') {
-      // Fine architectural museum mat lines
-      ctx.strokeStyle = a2;
-      ctx.globalAlpha = 0.55;
-      ctx.lineWidth = 3;
-      ctx.strokeRect(42, 42, w - 84, h - 84);
-      ctx.strokeRect(54, 54, w - 108, h - 108);
-    }
-    ctx.restore();
-
-    // Outer border treatment
-    ctx.save();
-    if (spec.bdr === 'neon') {
-      ctx.strokeStyle = a1;
-      ctx.shadowColor = a1;
-      ctx.shadowBlur = 20;
-      ctx.lineWidth = 6;
-      roundRectPath(ctx, 24, 24, w - 48, h - 48, 24);
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-    } else if (spec.bdr === 'double' || spec.bdr === 'gold') {
-      ctx.strokeStyle = a1;
-      ctx.lineWidth = 4;
-      roundRectPath(ctx, 24, 24, w - 48, h - 48, 18);
-      ctx.stroke();
-      ctx.lineWidth = 2;
-      roundRectPath(ctx, 36, 36, w - 72, h - 72, 14);
-      ctx.stroke();
-    } else if (spec.bdr === 'ink') {
-      ctx.strokeStyle = a1;
-      ctx.lineWidth = 8;
-      ctx.strokeRect(20, 20, w - 40, h - 40);
-    } else if (spec.bdr === 'dashed') {
-      ctx.strokeStyle = a1;
-      ctx.lineWidth = 4;
-      ctx.setLineDash([16, 12]);
-      roundRectPath(ctx, 24, 24, w - 48, h - 48, 18);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    } else if (spec.bdr === 'chrome') {
-      ctx.strokeStyle = a1;
-      ctx.lineWidth = 6;
-      roundRectPath(ctx, 22, 22, w - 44, h - 44, 22);
-      ctx.stroke();
-    } else if (spec.bdr === 'scallop') {
-      ctx.strokeStyle = a1;
-      ctx.lineWidth = 5;
-      roundRectPath(ctx, 24, 24, w - 48, h - 48, 28);
-      ctx.stroke();
-    } else if (spec.bdr === 'lace') {
-      ctx.fillStyle = '#FFFFFF';
-      for (let x = 22; x < w; x += 42) {
-        ctx.beginPath(); ctx.arc(x, 14, 16, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(x, h - 14, 16, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.strokeStyle = a1;
-      ctx.lineWidth = 3;
-      roundRectPath(ctx, 26, 26, w - 52, h - 52, 22);
-      ctx.stroke();
-    } else if (spec.bdr === 'check-edge') {
-      const sq = 20;
-      for (let x = 0; x < w; x += sq) {
-        ctx.fillStyle = (x / sq) % 2 === 0 ? a1 : '#FFFFFF';
-        ctx.fillRect(x, 0, sq, sq);
-        ctx.fillRect(x, h - sq, sq, sq);
-      }
-      ctx.strokeStyle = a1;
-      ctx.lineWidth = 4;
-      ctx.strokeRect(20, 20, w - 40, h - 40);
-    } else if (spec.bdr === 'prism') {
-      const pg = ctx.createLinearGradient(0, 0, w, h);
-      pg.addColorStop(0, '#FF4F8B');
-      pg.addColorStop(0.25, '#FFD23F');
-      pg.addColorStop(0.5, '#2ED9C3');
-      pg.addColorStop(0.75, '#7B5CFF');
-      pg.addColorStop(1, '#FF4F8B');
-      ctx.strokeStyle = pg;
-      ctx.lineWidth = 10;
-      roundRectPath(ctx, 20, 20, w - 40, h - 40, 24);
-      ctx.stroke();
-    } else if (spec.bdr === 'cyber-edge') {
-      ctx.strokeStyle = a1;
-      ctx.lineWidth = 5;
-      [[24, 24, 1, 1], [w - 24, 24, -1, 1], [24, h - 24, 1, -1], [w - 24, h - 24, -1, -1]].forEach(([cx, cy, sx, sy]) => {
-        ctx.beginPath();
-        ctx.moveTo(cx, cy + sy * 60); ctx.lineTo(cx, cy); ctx.lineTo(cx + sx * 60, cy);
-        ctx.stroke();
-      });
-      ctx.strokeStyle = a2;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(36, 36, w - 72, h - 72);
-    }
-    ctx.restore();
-  }
-
-  function drawThemedFrameFg(ctx, spec, layout) {
-    if (!spec.motif || spec.motif === 'none') return;
-    const { w, h } = layout;
-    const [a1, a2] = spec.acc;
-    ctx.save();
-    switch (spec.motif) {
-      case 'blossoms':
-        drawBlossom(ctx, 48, 48, 24, a1);
-        drawBlossom(ctx, w - 48, 48, 22, a2);
-        drawBlossom(ctx, 48, h - 48, 22, a2);
-        drawBlossom(ctx, w - 48, h - 48, 24, a1);
-        break;
-      case 'hearts':
-        ctx.fillStyle = a1;
-        drawHeartShape(ctx, 48, 48, 30); ctx.fill();
-        drawHeartShape(ctx, w - 48, 48, 30); ctx.fill();
-        ctx.fillStyle = a2;
-        drawHeartShape(ctx, 48, h - 48, 28); ctx.fill();
-        drawHeartShape(ctx, w - 48, h - 48, 28); ctx.fill();
-        break;
-      case 'stars':
-        ctx.fillStyle = a1;
-        drawFivePointStar(ctx, 48, 48, 20, 9); ctx.fill();
-        drawFivePointStar(ctx, w - 48, h - 48, 20, 9); ctx.fill();
-        ctx.fillStyle = a2;
-        drawFivePointStar(ctx, w - 48, 48, 18, 8); ctx.fill();
-        drawFivePointStar(ctx, 48, h - 48, 18, 8); ctx.fill();
-        break;
-      case 'sparkles':
-        ctx.fillStyle = a1;
-        drawFourPointStar(ctx, 50, 50, 20, 5); ctx.fill();
-        drawFourPointStar(ctx, w - 50, h - 50, 22, 6); ctx.fill();
-        ctx.fillStyle = a2;
-        drawFourPointStar(ctx, w - 50, 50, 18, 5); ctx.fill();
-        break;
-      case 'cherries':
-        drawSticker(ctx, 'cherry', 48, 48, 44, -0.1);
-        drawSticker(ctx, 'cherry', w - 48, h - 48, 44, 0.1);
-        break;
-      case 'butterflies':
-        drawSticker(ctx, 'butterfly', 52, 50, 48, -0.2);
-        drawSticker(ctx, 'butterfly', w - 52, h - 50, 48, 0.2);
-        break;
-      case 'moons':
-        ctx.fillStyle = a2;
-        ctx.beginPath(); ctx.arc(52, 48, 18, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = spec.bg[0];
-        ctx.beginPath(); ctx.arc(60, 42, 16, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = a1;
-        drawFourPointStar(ctx, w - 48, 48, 16, 4); ctx.fill();
-        break;
-      case 'balloons':
-        drawSticker(ctx, 'balloon', 48, 54, 48, -0.12);
-        drawSticker(ctx, 'balloon', w - 48, 54, 48, 0.12);
-        break;
-      case 'bows':
-        drawSticker(ctx, 'bow', 50, 48, 44, -0.15);
-        drawSticker(ctx, 'bow', w - 50, h - 48, 44, 0.15);
-        break;
-      case 'bubbles':
-        ctx.fillStyle = a1;
-        ctx.globalAlpha = 0.7;
-        [[44, 48, 12], [64, 38, 7], [w - 46, h - 44, 13]].forEach(([bx, by, br]) => {
-          ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
-        });
-        break;
-      case 'music':
-        drawSticker(ctx, 'music', 50, 50, 44, -0.1);
-        drawSticker(ctx, 'music', w - 50, h - 50, 44, 0.1);
-        break;
-      case 'lightning':
-        drawSticker(ctx, 'lightning', 48, 50, 42, -0.1);
-        drawSticker(ctx, 'lightning', w - 48, h - 50, 42, 0.1);
-        break;
-      case 'clouds':
-        ctx.fillStyle = '#FFFFFF';
-        [[52, 46], [w - 52, 46]].forEach(([cx, cy]) => {
-          ctx.beginPath();
-          ctx.arc(cx, cy, 18, 0, Math.PI * 2);
-          ctx.arc(cx - 14, cy + 4, 13, 0, Math.PI * 2);
-          ctx.arc(cx + 14, cy + 4, 13, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        break;
-      case 'crown':
-        drawSticker(ctx, 'crown', 52, 48, 44, -0.15);
-        drawSticker(ctx, 'sparkle-gold', w - 48, h - 48, 42, 0);
-        break;
-      case 'deco':
-        // Art Deco corner sun-fans
-        ctx.strokeStyle = a1;
-        ctx.lineWidth = 3;
-        [[28, 28, 0, Math.PI / 2], [w - 28, 28, Math.PI / 2, Math.PI], [w - 28, h - 28, Math.PI, Math.PI * 1.5], [28, h - 28, Math.PI * 1.5, Math.PI * 2]].forEach(([cx, cy, sA, eA]) => {
-          [22, 36, 50].forEach(rad => {
-            ctx.beginPath(); ctx.arc(cx, cy, rad, sA, eA); ctx.stroke();
-          });
-        });
-        break;
-      case 'leaves':
-        ctx.fillStyle = a1;
-        [[46, 46, 0.5], [w - 46, 46, -0.5], [46, h - 46, -0.5], [w - 46, h - 46, 0.5]].forEach(([lx, ly, rot]) => {
-          ctx.save();
-          ctx.translate(lx, ly);
-          ctx.rotate(rot);
-          ctx.beginPath(); ctx.ellipse(-12, 0, 16, 7, 0.4, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.ellipse(12, 0, 16, 7, -0.4, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = a2;
-          ctx.beginPath(); ctx.arc(0, -10, 5, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = a1;
-          ctx.restore();
-        });
-        break;
-    }
-    ctx.restore();
-  }
 
   function drawFrameBackground(ctx, frameId, layout) {
     const { w, h } = layout;
@@ -2050,12 +1561,7 @@
       }
 
       default: {
-        const spec = FRAME_SPEC_MAP.get(frameId);
-        if (spec) {
-          drawThemedFrameBg(ctx, spec, layout);
-        } else {
-          drawShowstopperBg(ctx, frameId, layout);
-        }
+        drawShowstopperBg(ctx, frameId, layout);
         break;
       }
     }
@@ -3078,6 +2584,528 @@
         roundRectPath(ctx, 22, 22, w - 44, h - 44, 24); ctx.stroke();
         break;
       }
+
+      // === 24 BRAND-NEW ULTRA-UNIQUE BESPOKE FRAMES ===
+      case 'matcha-strawberry': {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#E8F4D9');
+        g.addColorStop(0.5, '#F5F9EB');
+        g.addColorStop(1, '#DCECC8');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Creamy matcha latte foam drip top & berry jam wave bottom
+        ctx.fillStyle = '#8DBB67';
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, 44);
+        for (let x = w; x >= 0; x -= 64) {
+          ctx.quadraticCurveTo(x - 16, 74 + ((x * 5) % 24), x - 32, 44);
+          ctx.quadraticCurveTo(x - 48, 28, x - 64, 44);
+        }
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#FFF9EE';
+        for (let i = 0; i < 18; i++) {
+          ctx.beginPath(); ctx.arc(40 + ((i * 157) % (w - 80)), 22 + (i % 3) * 8, 5, 0, Math.PI * 2); ctx.fill();
+        }
+        // Soft strawberry milk swirl along bottom
+        ctx.fillStyle = '#FFB6C9';
+        ctx.beginPath();
+        ctx.moveTo(0, h); ctx.lineTo(w, h); ctx.lineTo(w, h - 38);
+        for (let x = w; x >= 0; x -= 72) ctx.quadraticCurveTo(x - 36, h - 62, x - 72, h - 38);
+        ctx.closePath(); ctx.fill();
+        break;
+      }
+
+      case 'sleepy-cloud-lamb': {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#DCE7FF');
+        g.addColorStop(0.5, '#EFE8FF');
+        g.addColorStop(1, '#FFEBF4');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Soft quilt stitch border
+        ctx.strokeStyle = 'rgba(123, 92, 255, 0.35)';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([14, 10]);
+        roundRectPath(ctx, 22, 22, w - 44, h - 44, 28); ctx.stroke();
+        ctx.setLineDash([]);
+        // Fluffy clouds top & bottom
+        ctx.fillStyle = '#FFFFFF';
+        for (let x = 24; x < w; x += 72) {
+          ctx.beginPath(); ctx.arc(x, 16, 30, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x + 28, h - 14, 30, 0, Math.PI * 2); ctx.fill();
+        }
+        break;
+      }
+
+      case 'butterfly-meadow': {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#E9FBE5');
+        g.addColorStop(0.5, '#FFF8DF');
+        g.addColorStop(1, '#E6F5FF');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Botanical vine frame weaving around perimeter
+        ctx.strokeStyle = '#6AB078';
+        ctx.lineWidth = 4;
+        roundRectPath(ctx, 26, 26, w - 52, h - 52, 22); ctx.stroke();
+        ctx.fillStyle = '#7DC48B';
+        for (let x = 60; x < w - 50; x += 68) {
+          ctx.beginPath(); ctx.ellipse(x, 26, 10, 5, 0.4, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(x, h - 26, 10, 5, -0.4, 0, Math.PI * 2); ctx.fill();
+        }
+        for (let y = 70; y < h - 50; y += 78) {
+          ctx.beginPath(); ctx.ellipse(26, y, 5, 10, -0.3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(w - 26, y, 5, 10, 0.3, 0, Math.PI * 2); ctx.fill();
+        }
+        break;
+      }
+
+      case 'peach-milk-carton': {
+        ctx.fillStyle = '#FFF5EE';
+        ctx.fillRect(0, 0, w, h);
+        // Diagonal pastel apricot-milk stripes in outer band
+        ctx.save();
+        ctx.strokeStyle = '#FFD3BA';
+        ctx.lineWidth = 22;
+        for (let d = -h; d < w + h; d += 68) {
+          ctx.beginPath(); ctx.moveTo(d, 0); ctx.lineTo(d + h * 0.4, h); ctx.stroke();
+        }
+        ctx.fillStyle = '#FFF9F4';
+        roundRectPath(ctx, 32, 32, w - 64, h - 64, 20); ctx.fill();
+        ctx.restore();
+        // Carton dashed fold line & barcode tick graphic in bottom-left margin
+        ctx.strokeStyle = '#FF8A65';
+        ctx.lineWidth = 3.5;
+        ctx.setLineDash([12, 8]);
+        roundRectPath(ctx, 22, 22, w - 44, h - 44, 18); ctx.stroke();
+        ctx.setLineDash([]);
+        break;
+      }
+
+      case 'cinnamon-roll': {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#FFF8EA');
+        g.addColorStop(1, '#F6E3C3');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Dusted cinnamon sugar flecks in margins
+        ctx.fillStyle = 'rgba(168, 104, 52, 0.32)';
+        for (let i = 0; i < 65; i++) {
+          ctx.beginPath();
+          ctx.arc(((i * 193) % (w - 30)) + 15, ((i * 271) % (h - 30)) + 15, 2.5 + (i % 3), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Piped vanilla icing scalloped border
+        ctx.fillStyle = '#FFFFFF';
+        for (let x = 20; x < w; x += 38) {
+          ctx.beginPath(); ctx.arc(x, 12, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x, h - 12, 16, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = '#C97B3A';
+        ctx.lineWidth = 4;
+        roundRectPath(ctx, 28, 28, w - 56, h - 56, 22); ctx.stroke();
+        break;
+      }
+
+      case 'starry-carousel': {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#2C1859');
+        g.addColorStop(0.5, '#592978');
+        g.addColorStop(1, '#8D3B78');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Striped carnival canopy scallops across top edge
+        const stripeW = 54;
+        for (let x = 0, idx = 0; x < w; x += stripeW, idx++) {
+          ctx.fillStyle = idx % 2 === 0 ? '#FF5D9E' : '#FFF4E0';
+          ctx.beginPath();
+          ctx.moveTo(x, 0); ctx.lineTo(x + stripeW, 0);
+          ctx.lineTo(x + stripeW, 38);
+          ctx.arc(x + stripeW / 2, 38, stripeW / 2, 0, Math.PI);
+          ctx.closePath(); ctx.fill();
+        }
+        // Fairy bulb trim line along outer edges
+        for (let x = 26; x < w - 20; x += 48) {
+          ctx.fillStyle = '#FFD23F';
+          ctx.beginPath(); ctx.arc(x, h - 22, 6, 0, Math.PI * 2); ctx.fill();
+        }
+        break;
+      }
+
+      case 'vhs-camcorder': {
+        ctx.fillStyle = '#121318';
+        ctx.fillRect(0, 0, w, h);
+        // Subtle VHS chromatic scanline shimmer
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+        for (let y = 0; y < h; y += 6) ctx.fillRect(0, y, w, 2);
+        // RGB glitch stripe accent on left & right edge
+        ctx.fillStyle = 'rgba(255, 60, 120, 0.5)';
+        ctx.fillRect(10, 40, 6, h - 80);
+        ctx.fillStyle = 'rgba(46, 217, 195, 0.5)';
+        ctx.fillRect(w - 16, 40, 6, h - 80);
+        // White camcorder bracket corners
+        ctx.strokeStyle = '#F2F5FA';
+        ctx.lineWidth = 4;
+        [[26, 26, 1, 1], [w - 26, 26, -1, 1], [26, h - 26, 1, -1], [w - 26, h - 26, -1, -1]].forEach(([cx, cy, sx, sy]) => {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy + sy * 48); ctx.lineTo(cx, cy); ctx.lineTo(cx + sx * 48, cy);
+          ctx.stroke();
+        });
+        break;
+      }
+
+      case 'polaroid-collage-kraft': {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#D4B48B');
+        g.addColorStop(1, '#BE9B6E');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Natural kraft paper fibers
+        ctx.strokeStyle = 'rgba(92, 62, 32, 0.16)';
+        ctx.lineWidth = 1.5;
+        for (let i = 0; i < 90; i++) {
+          const fx = ((i * 211) % (w - 30)) + 15;
+          const fy = ((i * 337) % (h - 30)) + 15;
+          ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + 10, fy + ((i % 3) - 1) * 5); ctx.stroke();
+        }
+        // Postage cancellation wave lines in top-right margin
+        ctx.strokeStyle = 'rgba(60, 40, 20, 0.42)';
+        ctx.lineWidth = 2.5;
+        for (let line = 0; line < 3; line++) {
+          ctx.beginPath();
+          for (let x = w - 180; x < w - 34; x += 6) {
+            const y = 34 + line * 9 + Math.sin(x * 0.16) * 3;
+            if (x === w - 180) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        break;
+      }
+
+      case 'diner-milkshake': {
+        ctx.fillStyle = '#C9F7EE';
+        ctx.fillRect(0, 0, w, h);
+        // Formica retro boomerang flecks
+        ctx.strokeStyle = 'rgba(255, 79, 139, 0.28)';
+        ctx.lineWidth = 4;
+        for (let i = 0; i < 22; i++) {
+          const bx = 36 + ((i * 197) % (w - 72));
+          const by = 40 + ((i * 281) % (h - 80));
+          ctx.beginPath(); ctx.moveTo(bx - 10, by + 6); ctx.lineTo(bx, by - 6); ctx.lineTo(bx + 12, by + 4); ctx.stroke();
+        }
+        // Black-and-white checkered floor strips at top and bottom
+        const sq = 22;
+        for (let row = 0; row < 2; row++) {
+          for (let x = 0; x < w; x += sq) {
+            ctx.fillStyle = ((x / sq) + row) % 2 === 0 ? '#1C1427' : '#FFFFFF';
+            ctx.fillRect(x, row * sq, sq, sq);
+            ctx.fillRect(x, h - (row + 1) * sq, sq, sq);
+          }
+        }
+        break;
+      }
+
+      case 'crt-tv-retro': {
+        // Rich walnut woodgrain TV cabinet
+        const g = ctx.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, '#5A341E');
+        g.addColorStop(0.5, '#76472B');
+        g.addColorStop(1, '#4C2B17');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(30, 14, 6, 0.28)';
+        ctx.lineWidth = 3;
+        for (let y = 14; y < h; y += 26) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.bezierCurveTo(w * 0.3, y + 6, w * 0.7, y - 6, w, y); ctx.stroke();
+        }
+        // Chrome inner screen bezel
+        ctx.strokeStyle = '#D9DEE8';
+        ctx.lineWidth = 7;
+        roundRectPath(ctx, 24, 24, w - 48, h - 48, 30); ctx.stroke();
+        ctx.strokeStyle = '#181A20';
+        ctx.lineWidth = 5;
+        roundRectPath(ctx, 31, 31, w - 62, h - 62, 26); ctx.stroke();
+        break;
+      }
+
+      case 'groovy-lava-lamp': {
+        ctx.fillStyle = '#FFF3D6';
+        ctx.fillRect(0, 0, w, h);
+        // Psychedelic undulating waves along margins
+        const bands = [
+          { y0: 44, amp: 20, col: '#FF6B35' },
+          { y0: 70, amp: 16, col: '#FF4F8B' },
+          { y0: h - 44, amp: 18, col: '#7B5CFF' }
+        ];
+        bands.forEach((b, bi) => {
+          ctx.strokeStyle = b.col;
+          ctx.lineWidth = 14;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 12) {
+            const yy = b.y0 + Math.sin(x * 0.025 + bi * 1.4) * b.amp;
+            if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+          }
+          ctx.stroke();
+        });
+        break;
+      }
+
+      case 'hologram-glitch': {
+        ctx.fillStyle = '#090910';
+        ctx.fillRect(0, 0, w, h);
+        // Sliced RGB glitch horizontal segments along outer borders
+        const glitchCols = ['#00F5D4', '#FF2A85', '#A8FF35', '#7B5CFF'];
+        for (let i = 0; i < 36; i++) {
+          ctx.fillStyle = glitchCols[i % glitchCols.length];
+          ctx.globalAlpha = 0.78;
+          const gw = 36 + ((i * 29) % 88);
+          const gx = (i % 2 === 0) ? 10 : w - gw - 10;
+          const gy = 26 + ((i * 173) % (h - 52));
+          ctx.fillRect(gx, gy, gw, 5 + (i % 3) * 3);
+        }
+        ctx.globalAlpha = 1;
+        break;
+      }
+
+      case 'synth-sunset-palm': {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#120729');
+        g.addColorStop(0.55, '#3E1159');
+        g.addColorStop(1, '#7D1B64');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Sliced neon sun glowing behind top edge
+        const sunG = ctx.createLinearGradient(0, 0, 0, 120);
+        sunG.addColorStop(0, '#FFD23F');
+        sunG.addColorStop(1, '#FF3B7F');
+        ctx.fillStyle = sunG;
+        ctx.beginPath(); ctx.arc(w / 2, 0, 110, 0, Math.PI); ctx.fill();
+        ctx.fillStyle = '#120729';
+        [30, 52, 72, 90].forEach(sy => ctx.fillRect(w / 2 - 120, sy, 240, 6));
+        // Perspective magenta floor grid lines in bottom margin
+        ctx.strokeStyle = '#00F5D4';
+        ctx.lineWidth = 2;
+        for (let y = h - 90; y <= h; y += 18) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+        break;
+      }
+
+      case 'laser-grid-prism': {
+        ctx.fillStyle = '#0B0B1E';
+        ctx.fillRect(0, 0, w, h);
+        // Precision neon laser beams crossing margins cleanly
+        const beams = [
+          [0, 44, w, 12, '#00F5D4'],
+          [0, 18, w, 56, '#FF3D9A'],
+          [0, h - 42, w, h - 14, '#A8FF35'],
+          [22, 0, 52, h, '#7B5CFF'],
+          [w - 22, 0, w - 52, h, '#00F5D4']
+        ];
+        beams.forEach(([x1, y1, x2, y2, col]) => {
+          ctx.strokeStyle = col;
+          ctx.shadowColor = col;
+          ctx.shadowBlur = 12;
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        });
+        ctx.shadowBlur = 0;
+        break;
+      }
+
+      case 'cyber-cassette-neon': {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#190B33');
+        g.addColorStop(1, '#2D1154');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Glowing equalizer bars along top and bottom borders
+        const eqCols = ['#FF4F8B', '#FFD23F', '#2ED9C3', '#7B5CFF'];
+        for (let x = 36, idx = 0; x < w - 36; x += 20, idx++) {
+          const bh = 12 + ((idx * 17) % 24);
+          ctx.fillStyle = eqCols[idx % eqCols.length];
+          ctx.fillRect(x, 12, 12, bh);
+          ctx.fillRect(x, h - 12 - bh, 12, bh);
+        }
+        ctx.strokeStyle = '#2ED9C3';
+        ctx.lineWidth = 3;
+        roundRectPath(ctx, 20, 20, w - 40, h - 40, 16); ctx.stroke();
+        break;
+      }
+
+      case 'bioluminescent': {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#041824');
+        g.addColorStop(0.5, '#072738');
+        g.addColorStop(1, '#03121C');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Glowing bioluminescent spore orbs & drifting sea tentacles in side margins
+        for (let i = 0; i < 32; i++) {
+          const col = i % 2 === 0 ? '#2ED9C3' : '#9E7BFF';
+          ctx.fillStyle = col;
+          ctx.globalAlpha = 0.7;
+          ctx.beginPath();
+          ctx.arc(((i * 187) % (w - 40)) + 20, ((i * 257) % (h - 40)) + 20, 4 + (i % 4) * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        break;
+      }
+
+      case 'masquerade-gold': {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#3D0A22');
+        g.addColorStop(0.5, '#591134');
+        g.addColorStop(1, '#2B0617');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Double antique gold border + diamond corner filigree
+        ctx.strokeStyle = '#E6C265';
+        ctx.lineWidth = 4;
+        roundRectPath(ctx, 22, 22, w - 44, h - 44, 22); ctx.stroke();
+        ctx.lineWidth = 2;
+        roundRectPath(ctx, 34, 34, w - 68, h - 68, 16); ctx.stroke();
+        break;
+      }
+
+      case 'firework-festival': {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#0B0F2E');
+        g.addColorStop(1, '#191C4A');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Sparkling night sky dust
+        for (let i = 0; i < 48; i++) {
+          ctx.fillStyle = ['#FFD23F', '#FF4F8B', '#2ED9C3'][i % 3];
+          ctx.beginPath();
+          ctx.arc(((i * 211) % (w - 30)) + 15, ((i * 313) % (h - 30)) + 15, 2.5 + (i % 3), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        break;
+      }
+
+      case 'disco-mirror-77': {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#1D1233');
+        g.addColorStop(0.5, '#2E1A4D');
+        g.addColorStop(1, '#150B26');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Mirror tile bands along top & bottom
+        const ts = 20;
+        const tileShades = ['#FFFFFF', '#D4DCED', '#9AA7C4', '#FF99C8', '#A0F0E4'];
+        for (let x = 0, idx = 0; x < w; x += ts, idx++) {
+          ctx.fillStyle = tileShades[idx % tileShades.length];
+          ctx.fillRect(x, 0, ts - 2, ts - 2);
+          ctx.fillRect(x, h - ts + 2, ts - 2, ts - 2);
+        }
+        break;
+      }
+
+      case 'birthday-candles': {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#FFF8E8');
+        g.addColorStop(1, '#FFEBF4');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Rainbow cake sprinkles across outer icing
+        const spCols = ['#FF4F8B', '#FFD23F', '#2ED9C3', '#7B5CFF', '#FF9671'];
+        for (let i = 0; i < 64; i++) {
+          ctx.save();
+          ctx.translate(((i * 197) % (w - 30)) + 15, ((i * 293) % (h - 30)) + 15);
+          ctx.rotate(i * 0.9);
+          ctx.fillStyle = spCols[i % spCols.length];
+          roundRectPath(ctx, -8, -3, 16, 6, 3); ctx.fill();
+          ctx.restore();
+        }
+        break;
+      }
+
+      case 'stained-oak-gallery': {
+        // Warm mitered oak wood frame around linen mat board
+        ctx.fillStyle = '#5C3A21';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(34, 18, 8, 0.32)';
+        ctx.lineWidth = 4;
+        for (let y = 8; y < h; y += 22) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y + 6); ctx.stroke();
+        }
+        // Brass inner lip & cream museum mat
+        ctx.fillStyle = '#D4AF6A';
+        ctx.fillRect(28, 28, w - 56, h - 56);
+        ctx.fillStyle = '#FAF6EE';
+        ctx.fillRect(36, 36, w - 72, h - 72);
+        // Subtle miter corner lines
+        ctx.strokeStyle = '#3B2313';
+        ctx.lineWidth = 3;
+        [[0, 0, 28, 28], [w, 0, w - 28, 28], [0, h, 28, h - 28], [w, h, w - 28, h - 28]].forEach(([x1, y1, x2, y2]) => {
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        });
+        break;
+      }
+
+      case 'blueprint-architect': {
+        ctx.fillStyle = '#0F3D7A';
+        ctx.fillRect(0, 0, w, h);
+        // Architectural drafting grid + millimeter ruler ticks along borders
+        ctx.strokeStyle = 'rgba(173, 216, 255, 0.25)';
+        ctx.lineWidth = 1.5;
+        for (let x = 24; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = 24; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(22, 22, w - 44, h - 44);
+        for (let x = 40; x < w - 40; x += 24) {
+          ctx.beginPath(); ctx.moveTo(x, 22); ctx.lineTo(x, x % 72 === 40 ? 36 : 29); ctx.stroke();
+        }
+        break;
+      }
+
+      case 'watercolor-wash': {
+        ctx.fillStyle = '#FCF9F5';
+        ctx.fillRect(0, 0, w, h);
+        // Soft translucent watercolor blooms around perimeter
+        [
+          [w * 0.15, h * 0.08, 170, 'rgba(255, 140, 180, 0.28)'],
+          [w * 0.85, h * 0.12, 160, 'rgba(123, 92, 255, 0.22)'],
+          [w * 0.18, h * 0.9, 180, 'rgba(46, 217, 195, 0.24)'],
+          [w * 0.84, h * 0.88, 170, 'rgba(255, 183, 107, 0.28)']
+        ].forEach(([bx, by, br, col]) => {
+          const rg = ctx.createRadialGradient(bx, by, 10, bx, by, br);
+          rg.addColorStop(0, col);
+          rg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = rg;
+          ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+        });
+        break;
+      }
+
+      case 'japanese-washi-gold': {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#FBF7EE');
+        g.addColorStop(1, '#F2EBD9');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        // Translucent silk fibers
+        ctx.strokeStyle = 'rgba(210, 195, 165, 0.5)';
+        ctx.lineWidth = 1.5;
+        for (let i = 0; i < 60; i++) {
+          const sx = ((i * 223) % (w - 30)) + 15;
+          const sy = ((i * 317) % (h - 30)) + 15;
+          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(sx + 12, sy - 8, sx + 22, sy + 6); ctx.stroke();
+        }
+        // Asymmetric scattered gold-leaf foil flakes
+        ctx.fillStyle = '#D9B14C';
+        for (let i = 0; i < 30; i++) {
+          ctx.save();
+          ctx.translate(((i * 181) % (w - 40)) + 20, ((i * 277) % (h - 40)) + 20);
+          ctx.rotate(i * 0.8);
+          ctx.beginPath(); ctx.moveTo(-10, -4); ctx.lineTo(8, -9); ctx.lineTo(11, 5); ctx.lineTo(-6, 8); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+        break;
+      }
     }
   }
 
@@ -3222,23 +3250,43 @@
       ctx.lineWidth = 4;
       roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
       ctx.stroke();
-    } else if (['bunny-clouds', 'cat-cafe', 'mermaid-shell', 'starry-dreamcatch'].includes(frameId)) {
+    } else if (['bunny-clouds', 'cat-cafe', 'mermaid-shell', 'starry-dreamcatch', 'sleepy-cloud-lamb', 'cinnamon-roll', 'birthday-candles'].includes(frameId)) {
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 6;
       roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
       ctx.stroke();
+    } else if (['vhs-camcorder', 'hologram-glitch'].includes(frameId)) {
+      ctx.strokeStyle = '#00F5D4';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(slot.x, slot.y, slot.w, slot.h);
+      ctx.strokeStyle = '#FF3D9A';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(slot.x + 3, slot.y + 3, slot.w - 6, slot.h - 6);
+    } else if (['synth-sunset-palm', 'laser-grid-prism', 'cyber-cassette-neon', 'bioluminescent'].includes(frameId)) {
+      ctx.strokeStyle = '#2ED9C3';
+      ctx.shadowColor = '#2ED9C3';
+      ctx.shadowBlur = 10;
+      ctx.lineWidth = 4;
+      roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
+      ctx.stroke();
+    } else if (['masquerade-gold', 'japanese-washi-gold', 'stained-oak-gallery'].includes(frameId)) {
+      ctx.strokeStyle = '#D4AF6A';
+      ctx.lineWidth = 4;
+      roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
+      ctx.stroke();
+    } else if (frameId === 'blueprint-architect') {
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(slot.x, slot.y, slot.w, slot.h);
+      // Technical crop corner ticks
+      [[slot.x, slot.y, -1, -1], [slot.x + slot.w, slot.y, 1, -1], [slot.x, slot.y + slot.h, -1, 1], [slot.x + slot.w, slot.y + slot.h, 1, 1]].forEach(([tx, ty, dx, dy]) => {
+        ctx.beginPath(); ctx.moveTo(tx, ty + dy * 10); ctx.lineTo(tx, ty); ctx.lineTo(tx + dx * 10, ty); ctx.stroke();
+      });
     } else {
-      const spec = FRAME_SPEC_MAP.get(frameId);
-      if (spec) {
-        ctx.strokeStyle = spec.bdr === 'none' ? 'rgba(36, 18, 58, 0.14)' : spec.acc[0];
-        ctx.lineWidth = spec.bdr === 'ink' ? 6 : 3.5;
-        if (spec.bdr === 'neon') {
-          ctx.shadowColor = spec.acc[0];
-          ctx.shadowBlur = 12;
-        }
-        roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
-        ctx.stroke();
-      }
+      ctx.strokeStyle = 'rgba(36, 18, 58, 0.14)';
+      ctx.lineWidth = 2;
+      roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, radius);
+      ctx.stroke();
     }
     ctx.restore();
   }
@@ -3521,9 +3569,208 @@
       drawSticker(ctx, 'cherry', w - 52, 54, 50, 0.15);
       drawSticker(ctx, 'sparkle-gold', 52, h - 50, 40, 0);
       drawSticker(ctx, 'sparkle-gold', w - 52, h - 50, 40, 0.2);
-    } else {
-      const spec = FRAME_SPEC_MAP.get(frameId);
-      if (spec) drawThemedFrameFg(ctx, spec, layout);
+    } else if (frameId === 'matcha-strawberry') {
+      // Hand-drawn strawberries with cream dollops in corners
+      [[54, 56], [w - 54, 56], [54, h - 52], [w - 54, h - 52]].forEach(([sx, sy]) => {
+        ctx.fillStyle = '#FF4B7D';
+        ctx.beginPath();
+        ctx.moveTo(sx, sy + 18);
+        ctx.quadraticCurveTo(sx - 18, sy - 6, sx - 12, sy - 14);
+        ctx.quadraticCurveTo(sx, sy - 18, sx + 12, sy - 14);
+        ctx.quadraticCurveTo(sx + 18, sy - 6, sx, sy + 18);
+        ctx.fill();
+        ctx.fillStyle = '#5CA86E';
+        ctx.beginPath(); ctx.ellipse(sx, sy - 14, 12, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFF7C2';
+        ctx.beginPath(); ctx.arc(sx - 4, sy - 2, 1.8, 0, Math.PI * 2); ctx.arc(sx + 5, sy + 1, 1.8, 0, Math.PI * 2); ctx.fill();
+      });
+    } else if (frameId === 'sleepy-cloud-lamb') {
+      // Fluffy sleeping lamb icons in bottom corners + golden moon in top-right
+      [[58, h - 52], [w - 58, h - 52]].forEach(([lx, ly]) => {
+        ctx.fillStyle = '#FFFFFF';
+        [[-8, -4, 11], [8, -4, 11], [0, -10, 11], [-6, 6, 10], [6, 6, 10]].forEach(([dx, dy, r]) => {
+          ctx.beginPath(); ctx.arc(lx + dx, ly + dy, r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = '#FFE4D6';
+        ctx.beginPath(); ctx.arc(lx, ly + 1, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#6A538C'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(lx - 4, ly, 2.5, 0.1, Math.PI - 0.1); ctx.stroke();
+        ctx.beginPath(); ctx.arc(lx + 4, ly, 2.5, 0.1, Math.PI - 0.1); ctx.stroke();
+      });
+      ctx.fillStyle = '#FFD23F';
+      ctx.beginPath(); ctx.arc(w - 54, 48, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#DCE7FF';
+      ctx.beginPath(); ctx.arc(w - 47, 43, 15, 0, Math.PI * 2); ctx.fill();
+    } else if (frameId === 'butterfly-meadow') {
+      drawSticker(ctx, 'butterfly', 52, 52, 48, -0.2);
+      drawSticker(ctx, 'butterfly', w - 52, 52, 46, 0.25);
+      drawBlossom(ctx, 50, h - 50, 20, '#FF82B2');
+      drawBlossom(ctx, w - 50, h - 50, 20, '#7B5CFF');
+    } else if (frameId === 'peach-milk-carton') {
+      // Cute blushing peaches in corners
+      [[54, 54], [w - 54, 54], [54, h - 52], [w - 54, h - 52]].forEach(([px, py]) => {
+        ctx.fillStyle = '#FF9C7E';
+        ctx.beginPath(); ctx.arc(px - 5, py, 14, 0, Math.PI * 2); ctx.arc(px + 5, py, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#63B877';
+        ctx.beginPath(); ctx.ellipse(px + 6, py - 15, 9, 4.5, -0.4, 0, Math.PI * 2); ctx.fill();
+      });
+    } else if (frameId === 'cinnamon-roll') {
+      // Swirled cinnamon buns in all 4 corners
+      [[52, 54], [w - 52, 54], [52, h - 52], [w - 52, h - 52]].forEach(([cx, cy]) => {
+        ctx.fillStyle = '#DDA15E';
+        ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#FFF9EE'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 1.6); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 1.5); ctx.stroke();
+      });
+    } else if (frameId === 'starry-carousel') {
+      drawSticker(ctx, 'sparkle-gold', 48, 56, 42, 0);
+      drawSticker(ctx, 'sparkle-gold', w - 48, 56, 42, 0.2);
+      ctx.fillStyle = '#FFD23F';
+      drawFivePointStar(ctx, 50, h - 50, 18, 8); ctx.fill();
+      drawFivePointStar(ctx, w - 50, h - 50, 18, 8); ctx.fill();
+    } else if (frameId === 'vhs-camcorder') {
+      // Top-left REC dot + timecode (zero app name)
+      ctx.fillStyle = '#FF385C';
+      ctx.beginPath(); ctx.arc(48, 44, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 20px monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('REC', 66, 51);
+      ctx.textAlign = 'right';
+      ctx.fillText("SP 00:19:94", w - 42, 51);
+    } else if (frameId === 'polaroid-collage-kraft') {
+      // Brass paperclip in top-left + masking tape corner tabs
+      ctx.fillStyle = 'rgba(255, 245, 214, 0.85)';
+      ctx.save(); ctx.translate(58, 34); ctx.rotate(-0.35); ctx.fillRect(-30, -9, 60, 18); ctx.restore();
+      ctx.save(); ctx.translate(w - 58, h - 34); ctx.rotate(-0.35); ctx.fillRect(-30, -9, 60, 18); ctx.restore();
+      ctx.strokeStyle = '#C99B3B'; ctx.lineWidth = 3.5;
+      roundRectPath(ctx, w - 64, 24, 18, 38, 9); ctx.stroke();
+    } else if (frameId === 'diner-milkshake') {
+      drawSticker(ctx, 'cherry', 52, 56, 46, -0.15);
+      drawSticker(ctx, 'music', w - 52, 56, 44, 0.15);
+      drawSticker(ctx, 'cherry', w - 52, h - 54, 46, 0.1);
+      drawSticker(ctx, 'sparkle-gold', 52, h - 54, 40, 0);
+    } else if (frameId === 'crt-tv-retro') {
+      // V-shaped rabbit ear antenna hint & glowing green CH 03 indicator in upper corner
+      ctx.fillStyle = '#68FF9B';
+      ctx.font = '700 22px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('CH 03', w - 48, 56);
+      // Silver rotary dial icon bottom-right
+      ctx.fillStyle = '#D9DEE8';
+      ctx.beginPath(); ctx.arc(w - 54, h - 50, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#333640'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(w - 54, h - 50); ctx.lineTo(w - 44, h - 60); ctx.stroke();
+    } else if (frameId === 'groovy-lava-lamp') {
+      drawBlossom(ctx, 50, 50, 22, '#FF4F8B', '#FFD23F');
+      drawBlossom(ctx, w - 50, 50, 20, '#7B5CFF', '#FFD23F');
+      drawBlossom(ctx, 50, h - 50, 20, '#FF6B35', '#FFF7F2');
+      drawBlossom(ctx, w - 50, h - 50, 22, '#2ED9C3', '#FFD23F');
+    } else if (frameId === 'hologram-glitch') {
+      ctx.strokeStyle = '#00F5D4'; ctx.lineWidth = 3;
+      drawFourPointStar(ctx, 48, 48, 16, 5); ctx.stroke();
+      ctx.strokeStyle = '#FF2A85';
+      drawFourPointStar(ctx, w - 48, h - 48, 18, 6); ctx.stroke();
+    } else if (frameId === 'synth-sunset-palm') {
+      // Silhouetted palm fronds in corners
+      [[26, h - 22, 1], [w - 26, h - 22, -1]].forEach(([px, py, dir]) => {
+        ctx.fillStyle = '#0D061F';
+        [[-0.3, 44], [-0.7, 48], [-1.1, 42]].forEach(([ang, len]) => {
+          ctx.save(); ctx.translate(px, py); ctx.rotate(dir * ang);
+          ctx.beginPath(); ctx.ellipse(dir * len * 0.5, 0, len * 0.5, 7, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        });
+      });
+    } else if (frameId === 'laser-grid-prism') {
+      ctx.fillStyle = '#00F5D4';
+      drawFourPointStar(ctx, 48, 48, 18, 5); ctx.fill();
+      ctx.fillStyle = '#FF3D9A';
+      drawFourPointStar(ctx, w - 48, 48, 18, 5); ctx.fill();
+      ctx.fillStyle = '#A8FF35';
+      drawFourPointStar(ctx, w - 48, h - 48, 18, 5); ctx.fill();
+    } else if (frameId === 'cyber-cassette-neon') {
+      // Corner cassette screws
+      ctx.fillStyle = '#9EA8C7';
+      [[34, 34], [w - 34, 34], [34, h - 34], [w - 34, h - 34]].forEach(([sx, sy]) => {
+        ctx.beginPath(); ctx.arc(sx, sy, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#190B33'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(sx - 5, sy); ctx.lineTo(sx + 5, sy); ctx.stroke();
+      });
+    } else if (frameId === 'bioluminescent') {
+      // Glowing miniature jellyfish domes in top corners
+      [[54, 52, '#2ED9C3'], [w - 54, 52, '#9E7BFF']].forEach(([jx, jy, col]) => {
+        ctx.fillStyle = col;
+        ctx.shadowColor = col; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(jx, jy, 16, Math.PI, 0); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = col; ctx.lineWidth = 2;
+        [-8, 0, 8].forEach(dx => {
+          ctx.beginPath(); ctx.moveTo(jx + dx, jy); ctx.quadraticCurveTo(jx + dx - 4, jy + 12, jx + dx + 3, jy + 22); ctx.stroke();
+        });
+      });
+      ctx.shadowBlur = 0;
+    } else if (frameId === 'masquerade-gold') {
+      // Ornate gold filigree corner curls
+      ctx.strokeStyle = '#FFD23F'; ctx.lineWidth = 3;
+      [[42, 42, 1, 1], [w - 42, 42, -1, 1], [42, h - 42, 1, -1], [w - 42, h - 42, -1, -1]].forEach(([fx, fy, sx, sy]) => {
+        ctx.beginPath(); ctx.arc(fx + sx * 10, fy + sy * 10, 14, 0, Math.PI * 1.5); ctx.stroke();
+      });
+      drawSticker(ctx, 'sparkle-gold', w - 50, 50, 38, 0);
+    } else if (frameId === 'firework-festival') {
+      // Starburst firework chrysanthemums in corners
+      [[56, 56, '#FFD23F'], [w - 56, 56, '#FF4F8B'], [56, h - 56, '#2ED9C3'], [w - 56, h - 56, '#FFD23F']].forEach(([fx, fy, col]) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 2.5;
+        for (let a = 0; a < 10; a++) {
+          const ang = (a * Math.PI * 2) / 10;
+          ctx.beginPath(); ctx.moveTo(fx + Math.cos(ang) * 5, fy + Math.sin(ang) * 5);
+          ctx.lineTo(fx + Math.cos(ang) * 24, fy + Math.sin(ang) * 24); ctx.stroke();
+        }
+      });
+    } else if (frameId === 'disco-mirror-77') {
+      drawSticker(ctx, 'sparkle-gold', 52, 50, 44, 0);
+      drawSticker(ctx, 'sparkle-gold', w - 52, 50, 44, 0.2);
+      drawSticker(ctx, 'music', 52, h - 50, 44, -0.15);
+      drawSticker(ctx, 'music', w - 52, h - 50, 44, 0.15);
+    } else if (frameId === 'birthday-candles') {
+      // Festive striped candles with warm flame in top corners
+      [[54, 62, '#FF4F8B'], [w - 54, 62, '#2ED9C3']].forEach(([cx, cy, col]) => {
+        ctx.fillStyle = col;
+        roundRectPath(ctx, cx - 7, cy - 18, 14, 28, 3); ctx.fill();
+        ctx.fillStyle = '#FFD23F';
+        ctx.beginPath(); ctx.ellipse(cx, cy - 26, 6, 9, 0, 0, Math.PI * 2); ctx.fill();
+      });
+      drawSticker(ctx, 'balloon', 52, h - 56, 44, -0.1);
+      drawSticker(ctx, 'balloon', w - 52, h - 56, 44, 0.1);
+    } else if (frameId === 'stained-oak-gallery') {
+      // Subtle brass corner rosette pins & etched gallery plaque line bottom center
+      ctx.fillStyle = '#D4AF6A';
+      [[18, 18], [w - 18, 18], [18, h - 18], [w - 18, h - 18]].forEach(([px, py]) => {
+        ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.fillStyle = '#D4AF6A';
+      roundRectPath(ctx, w / 2 - 58, h - 22, 116, 12, 3); ctx.fill();
+    } else if (frameId === 'blueprint-architect') {
+      // Compass crosshair reticles in corners
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2;
+      [[48, 48], [w - 48, 48], [48, h - 48], [w - 48, h - 48]].forEach(([rx, ry]) => {
+        ctx.beginPath(); ctx.arc(rx, ry, 14, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(rx - 20, ry); ctx.lineTo(rx + 20, ry); ctx.moveTo(rx, ry - 20); ctx.lineTo(rx, ry + 20); ctx.stroke();
+      });
+    } else if (frameId === 'watercolor-wash') {
+      // Delicate gold-ink botanical sprigs in corners
+      ctx.strokeStyle = '#C99B3B'; ctx.lineWidth = 2.5;
+      [[46, 56, 1], [w - 46, 56, -1]].forEach(([sx, sy, dir]) => {
+        ctx.beginPath(); ctx.moveTo(sx, sy + 14); ctx.quadraticCurveTo(sx + dir * 8, sy, sx + dir * 18, sy - 14); ctx.stroke();
+        ctx.fillStyle = '#C99B3B';
+        ctx.beginPath(); ctx.ellipse(sx + dir * 12, sy - 6, 7, 3, dir * 0.6, 0, Math.PI * 2); ctx.fill();
+      });
+    } else if (frameId === 'japanese-washi-gold') {
+      // Traditional vermilion geometric hanko stamp seal in bottom-right corner
+      ctx.strokeStyle = '#C83E37'; ctx.lineWidth = 4;
+      roundRectPath(ctx, w - 74, h - 74, 38, 38, 4); ctx.stroke();
+      ctx.fillStyle = '#C83E37';
+      ctx.fillRect(w - 64, h - 64, 8, 18);
+      ctx.fillRect(w - 50, h - 64, 8, 18);
     }
 
     ctx.restore();
