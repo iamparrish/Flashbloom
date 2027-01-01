@@ -25,7 +25,7 @@ Live site: [https://iamparrish.github.io/Flashbloom/](https://iamparrish.github.
 - **96 custom frames** across 5 categories: Classic, Neon, Cute, Retro and Party, with search and a "Surprise Me" random pick
 - **8 filters** (Original, Black & White, Sepia, Vintage, Warm, Cool, Soft Glow, High Contrast) with an intensity slider
 - **Sticker editor** with 28 stickers. Drag to move, use the corner handle to resize and rotate, and reorder layers
-- **Captions** in 4 font styles (Playful, Clean, Handwritten, Editorial) and 8 text colors, plus an optional date stamp
+- **Captions** (up to 40 characters) in 4 font styles (Playful, Clean, Handwritten, Editorial) and 8 color options (Auto + 7 palette swatches), plus an optional date stamp
 - **Undo / Redo** (up to 40 steps) and **Reset Edits**
 - Live **canvas preview** that matches the exported print
 
@@ -78,7 +78,7 @@ Select a sticker on the studio canvas, then:
 
 | Key | Action |
 |-----|--------|
-| `←` `↑` `→` `↓` | Nudge position |
+| `←` `↑` `→` `↓` | Nudge position (hold `Shift` for larger steps) |
 | `[` / `,` and `]` / `.` | Rotate left / right |
 | `+` / `-` | Make bigger / smaller |
 | `Delete` / `Backspace` | Remove sticker |
@@ -120,4 +120,4 @@ Ideas for new frames, stickers or layouts are welcome!
 
 ## 📄 License
 
-This project is open source and available under the [MIT License](LICENSE).
+Open source under the MIT License.
